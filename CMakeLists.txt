@@ -227,9 +227,9 @@ if (CMAKE_CXX_COMPILER_ID MATCHES "GNU")
     set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wcast-align -Wdouble-promotion")
 endif()
 
-set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Werror -Wpedantic -Wall -Wextra -Wno-implicit-fallthrough \
-    -Wcast-align -Wno-cast-qual -Wno-conversion -Wdouble-promotion -Wduplicated-branches -Wduplicated-cond -Wno-float-equal -Wlogical-op \
-    -Wmissing-format-attribute -Wpacked -Wredundant-decls -Wno-shadow")
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Werror -Wpedantic -Wall -Wextra \
+    -Wcast-align -Wno-cast-qual -Wdouble-promotion -Wduplicated-branches -Wduplicated-cond -Wno-float-equal -Wlogical-op \
+    -Wmissing-format-attribute -Wpacked -Wredundant-decls")
 
 if (APPLE OR WIN32 OR HAIKU)
     get_target_property(QT_QMAKE_EXECUTABLE Qt6::qmake IMPORTED_LOCATION)
