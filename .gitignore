@@ -18,6 +18,7 @@ mac/cantata.icns
 *.moc
 *.moc_parameters
 
+cantata-git
 cantata-remote
 cantata-replaygain
 cantata-tags
