@@ -111,8 +111,11 @@
 #ifdef Q_OS_WIN
 #include "windows/thumbnailtoolbar.h"
 #endif
+#include <QActionGroup>
+#include <QStringList>
 #include <QDialogButtonBox>
 #include <QKeyEvent>
+#include <QKeySequence>
 #include <QSpacerItem>
 #include <QMenuBar>
 #include <QFileDialog>
@@ -291,8 +294,8 @@ MainWindow::MainWindow(QWidget *parent)
         addAction(fwdAction);
         addAction(revAction);
         if (i<seekShortcuts.length()) {
-            fwdAction->setShortcut((Qt::RightToLeft==layoutDirection() ? Qt::Key_Left : Qt::Key_Right)+seekShortcuts.at(i));
-            revAction->setShortcut((Qt::RightToLeft==layoutDirection() ? Qt::Key_Right : Qt::Key_Left)+seekShortcuts.at(i));
+            fwdAction->setShortcut((Qt::RightToLeft==layoutDirection() ? Qt::Key_Left : Qt::Key_Right)|seekShortcuts.at(i));
+            revAction->setShortcut((Qt::RightToLeft==layoutDirection() ? Qt::Key_Right : Qt::Key_Left)|seekShortcuts.at(i));
         }
     }
 
