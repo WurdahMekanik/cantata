@@ -84,6 +84,16 @@ QByteArray CueFile::getLoadLine(const QString &str)
     return MPDConnection::encodeName(str);
 }
 
+static const QList<QStringConverter::Encoding> & encodingList()
+{
+    static QList<QStringConverter::Encoding> encodings;
+    if (encodings.isEmpty()) {
+        encodings.append(QStringConverter::Utf8);
+        encodings.append(QStringConverter::System);
+    }
+    return encodings;
+}
+
 // Split a raw .cue line into logical parts, returning a list where:
 //   the 1st item contains 'REM' if present (if not present it is empty),
 //   the 2nd item contains the CUE command (which is empty only for the standard 'REM comment' commands)
@@ -231,9 +241,29 @@ bool CueFile::parse(const QString &fileName, const QString &dir, QList<Song> &so
 
     // CUE file stream
     QFile f(dir+fileName);
-    f.open(QIODevice::ReadOnly|QIODevice::Text);
-    // NOTE: QTextStream defaults to using QStringConverter::Utf8 encoding, but will try to auto-detect encoding via BOM
-    QScopedPointer<QTextStream> textStream(new QTextStream(&f));
+    if (f.open(QIODevice::ReadOnly)) {
+        // First attempt to use QTextDecoder to decode cue file contents into a QString
+        QByteArray contents=f.readAll();
+        for (QStringConverter::Encoding encoding: encodingList()) {
+            QStringDecoder decoder(encoding);
+            decoded = decoder.decode(contents);
+            if (!decoder.hasError()) {
+                textStream.reset(new QTextStream(&decoded, QIODevice::ReadOnly));
+                break;
+            }
+        }
+        f.close();
+
+        if (!textStream) {
+            decoded.clear();
+            // Failed to use text decoders, fall back to old method...
+            f.open(QIODevice::ReadOnly|QIODevice::Text);
+            textStream.reset(new QTextStream(&f));
+            std::optional<QStringConverter::Encoding> encoding = QStringDecoder::encodingForData(f.peek(1024));
+            textStream->setEncoding(encoding.value_or(QStringConverter::Utf8));
+        }
+    }
+
     if (!textStream) {
         return false;
     }
