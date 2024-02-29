@@ -920,6 +920,7 @@ double Utils::screenDpiScale()
 
 bool Utils::limitedHeight(QWidget *w)
 {
+    Q_UNUSED(w)
     static bool init=false;
     static bool limited=false;
     if (!init) {
