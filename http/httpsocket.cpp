@@ -31,6 +31,7 @@
 #endif
 #include <QTcpSocket>
 #include <QStringList>
+#include <QRegularExpression>
 #include <QTextStream>
 #include <QFile>
 #include <QUrl>
