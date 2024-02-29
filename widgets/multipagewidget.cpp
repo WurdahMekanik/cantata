@@ -82,6 +82,14 @@ public:
         int m = qMin(layout->contentsMargins().top(), 8);
         layout->setContentsMargins(m,m,m,m);
         setMinimumHeight(qMax(textSize, size)+(layout->contentsMargins().top()*2));
+        int left;
+        int top;
+        int right;
+        int bottom;
+        layout->getContentsMargins(&left, &top, &right, &bottom);
+        layout->setContentsMargins(qMin(8, left), qMin(8, top), qMin(8, right), qMin(8, bottom));
+
+        setMinimumHeight(qMax(textSize, size)+(layout->contentsMargins().top()*2));
         updateToolTip();
         setFocusPolicy(Qt::TabFocus);
     }
