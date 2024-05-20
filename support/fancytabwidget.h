@@ -77,8 +77,8 @@ public:
     bool underMouse;
 
 protected:
-    void enterEvent(QEvent *);
-    void leaveEvent(QEvent *);
+    void enterEvent(QEnterEvent *) override;
+    void leaveEvent(QEvent *) override;
 
 private:
     FancyTabBar *tabbar;

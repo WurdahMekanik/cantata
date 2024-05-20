@@ -52,8 +52,8 @@ Q_SIGNALS:
     void hoverFinished();
 
 protected:
-    void enterEvent(QEvent *) { emit hoverStarted(); }
-    void leaveEvent(QEvent *) { emit hoverFinished(); }
+    void enterEvent(QEnterEvent *) override { emit hoverStarted(); }
+    void leaveEvent(QEvent *) override { emit hoverFinished(); }
 };
 
 class AutohidingSplitter : public QSplitter

@@ -395,7 +395,7 @@ static bool localeAwareCompare(const QString &a, const QString &b)
 
 static QSet<QString> translationCodes(const QString &dir)
 {
-    static QRegularExpression langRegExp(QRegularExpression(QRegularExpression::anchoredPattern("^cantata_(.*).qm$")));
+    static const QRegularExpression langRegExp(QRegularExpression(QRegularExpression::anchoredPattern("^cantata_(.*).qm$")));
     QSet<QString> codes;
     QDir d(dir);
     QStringList installed(d.entryList(QStringList() << "*.qm"));

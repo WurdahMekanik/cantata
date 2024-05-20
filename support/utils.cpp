@@ -926,9 +926,9 @@ bool Utils::limitedHeight(QWidget *w)
     if (!init) {
         limited=!qgetenv("CANTATA_NETBOOK").isEmpty();
         if (!limited) {
-            QScreen *qs=w->screen();
+            QScreen* qs = QGuiApplication::primaryScreen();
             if (qs) {
-                limited=qs->availableGeometry().height()<=800;
+                limited=qs->availableGeometry().size().height()<=800;
             }
         }
     }
@@ -1046,6 +1046,7 @@ void Utils::raiseWindow(QWidget *w)
     ::SetWindowPos(reinterpret_cast<HWND>(w->effectiveWinId()), HWND_NOTOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_SHOWWINDOW);
     #elif !defined Q_OS_WIN
     bool wasHidden=w->isHidden();
+    Q_UNUSED(wasHidden)
     #endif
 
     w->raise();

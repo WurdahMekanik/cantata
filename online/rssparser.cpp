@@ -73,7 +73,7 @@ static QDateTime parseRfc822DateTime(const QString &text)
     // This sucks but we need it because some podcasts don't quite follow the
     // spec properly - they might have 1-digit hour numbers for example.
 
-    static QRegularExpression re("([a-zA-Z]{3}),? (\\d{1,2}) ([a-zA-Z]{3}) (\\d{4}) (\\d{1,2}):(\\d{1,2}):(\\d{1,2})");
+    static const QRegularExpression re("([a-zA-Z]{3}),? (\\d{1,2}) ([a-zA-Z]{3}) (\\d{4}) (\\d{1,2}):(\\d{1,2}):(\\d{1,2})");
     QRegularExpressionMatch reMatch = re.match(text);
     if (!reMatch.hasMatch()) {
         return QDateTime();

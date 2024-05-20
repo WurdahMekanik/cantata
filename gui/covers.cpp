@@ -36,7 +36,7 @@
 #include "devices/device.h"
 #include "models/devicesmodel.h"
 #endif
-#ifdef TAGLIB_FOUND
+#ifdef TagLib_FOUND
 #include "tags/tags.h"
 #endif
 #include "support/globalstatic.h"
@@ -1587,6 +1587,7 @@ Covers::Image Covers::findImage(const Song &song, bool emitResult)
 
 static Covers::Image findCoverInDir(const Song &song, const QString &dirName, const QStringList &coverFileNames, const QString &songFileName=QString())
 {
+    Q_UNUSED(song)
     for (const QString &fileName: coverFileNames) {
         DBUG_CLASS("Covers") << "Checking file" << QString(dirName+fileName);
         if (QFile::exists(dirName+fileName)) {
@@ -1599,7 +1600,7 @@ static Covers::Image findCoverInDir(const Song &song, const QString &dirName, co
     }
 
     if (!songFileName.isEmpty()) {
-        #ifdef TAGLIB_FOUND
+        #ifdef TagLib_FOUND
         DBUG_CLASS("Covers") << "Checking file" << songFileName;
         if (QFile::exists(songFileName)) {
             QImage img(Tags::readImage(songFileName));
@@ -1687,7 +1688,7 @@ Covers::Image Covers::locateImage(const Song &song)
             DBUG_CLASS("Covers") << "No cover";
             return Image(QImage(), constNoCover);
         }
-        #ifdef TAGLIB_FOUND
+        #ifdef TagLib_FOUND
         QImage img;
         if (prevFileName.startsWith(constCoverInTagPrefix)) {
             img=Tags::readImage(prevFileName.mid(constCoverInTagPrefix.length()));

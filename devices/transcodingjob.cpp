@@ -128,7 +128,7 @@ void TranscodingJob::processOutput()
 inline qint64 TranscodingJob::computeDuration(const QString &output)
 {
     // We match something like "Duration: 00:04:33.60"
-    static QRegularExpression regexpDuration("Duration: (\\d{2,}):(\\d{2}):(\\d{2})\\.(\\d{2})");
+    static const QRegularExpression regexpDuration("Duration: (\\d{2,}):(\\d{2}):(\\d{2})\\.(\\d{2})");
     QRegularExpressionMatch matchDuration = regexpDuration.match(output);
 
     if (matchDuration.hasMatch()) {
@@ -146,7 +146,7 @@ inline qint64 TranscodingJob::computeProgress(const QString &output)
 {
     // Output is like size=323kB time=18.10 bitrate=146.0kbits/s
     // We're going to use the "time" column, which counts the elapsed time in seconds.
-    static QRegularExpression regexpTime("time=(\\d+)\\.(\\d{2})");
+    static const QRegularExpression regexpTime("time=(\\d+)\\.(\\d{2})");
     QRegularExpressionMatch matchTime = regexpTime.match(output);
 
     if (matchTime.hasMatch()) {
