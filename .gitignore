@@ -7,9 +7,9 @@ cmake_install.cmake
 CMakeFiles/
 .qt*
 *_autogen/
-build/
-build-cantata*
 mac/cantata.icns
+.cache
+build*/
 
 *.BAK
 *.a
