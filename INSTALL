@@ -1,75 +1,9 @@
 Build & Installation
 ====================
 
-# linux
-1. mkdir build
-2. cd build
-3. cmake -DCMAKE_BUILD_TYPE=Release -DENABLE_LIBVLC:BOOL=ON -DENABLE_FFMPEG=ON \
-     -DENABLE_UDISKS2:BOOL=ON -DENABLE_CATEGORIZED_VIEW:BOOL=ON -DCMAKE_INSTALL_PREFIX=/usr ..
-4. make
-5. sudo make install
-
-# mac
-The following steps are used to compile Cantata, and create the OS X application
-bundle.
-
-These steps assume the following structure:
-
-    src/
-    build/
-    install/
-
-1. Install HomeBrew / macports
-
-2. brew install cmake taglib ffmpeg openssl avahi qt5
-   or
-   port install cmake taglib ffmpeg openssl avahi qt5
-
-3. Create the icon
-
-    cd src/mac
-    ./createicon.sh
-
-4.  Build
-    cd build
-    export Qt5_DIR="/opt/local/libexec/qt5/lib/cmake"
-    cmake -S "../src" -B "./" -DCMAKE_INSTALL_PREFIX="../install" \
-		-DENABLE_TAGLIB=ON -DCMAKE_PREFIX_PATH="/opt/local/libexec/qt5/;/opt/local/lib/cmake/Qt5Widgets" \
-		-DCMAKE_BUILD_TYPE=Release
-    make
-    make install
-
-5. Create Installer
-
-   1. Go into the 'mac' folder within the build folder
-
-   2. Run ./create-dmg.sh
-
-Dependencies
-============
-
-You require few development packages to be installed. 
-
-VERSION
-=======
-Update CPACK_PACKAGE_VERSION_MAJOR, CPACK_PACKAGE_VERSION_MINOR, CPACK_PACKAGE_VERSION_PATCH in
-CMakeLists.txt, cantata.spec, debian/changelog, debian/cantata.dsc
-
-RPM based Distributions
-========================
-
-This is from fedora. You may need to adjust things for another distribution.
-
-taglib-devel libmtp-devel libcdio-paranoia-devel mpg123-devel libmusicbrainz5-devel
-qt5-qtmultimedia-devel qt5-qtsvg-devel libudev-devel libebur128-devel libcddb-devel libebur128-devel
-avahi-devel pkgconfig(cdparanoia-3) pkgconfig(phonon4qt5) vlc-devel
-pkgconfig(taglib-extras) qt5-linguist qtiocompressor-devel libavcodec-free-devel libavformat-free-devel
-libavutil-free-devel
-
-
-RPI
-libtag1-dev libmtp-dev libcdio-paranoia-dev libavfilter-dev libmpg123-dev libmusicbrainz5-dev
-qtmultimedia5-dev libqt5svg5-dev libudev-dev libebur128-dev libcddb2-dev libebur128-dev libavahi-client-dev
+1. cmake -S. -Bbuild -DCMAKE_BUILD_TYPE=Release
+2. cmake --build build -j4
+3. sudo cmake --install build
 
 Mac/Windows
 -----------
@@ -136,13 +70,6 @@ The following options may be passed to CMake:
         Install Yaru icons for Ubuntu.
         Default: OFF
 
-    -DCANTATA_HELPERS_LIB_DIR=<subdir>
-        For 64 bit builds, this may be used to control the lib sub-dir
-        where Cantata helper apps will be placed. e.g. setting this to lib64
-        will cause the helper apps (cantata-tags, cantata-replaygain) to be
-        install into /usr/lib64/cantata instead of /usr/lib/cantata
-        Default: <empty (which means /usr/lib will be used) >
-
     -DENABLE_SIMPLE_MPD_SUPPORT=OFF
         Enable support for basic, Cantata controlled, MPD instance.
         Default: ON
@@ -150,13 +77,12 @@ The following options may be passed to CMake:
     -DENABLE_AVAHI=ON
         Enable avahi support (automatic mpd discovery)
         Default: ON
+	
+	Windows specific:
 
-    Windows specific:
-
-    -DCANTATA_WINDOWS_INSTALLER_DEST=<folder>
-        Path where Inno Setpup Compiler should place the catata setup exe.
-        Default: z:\
-        
-    -DCANTATA_SSL_LIBS=<path>/libeay32.dll;<path>/ssleay32.dll
-        SSL libraries
-        Default: <empty>
+	-DNO_MSYS2_BUNDLEDLLS=TRUE
+		If not using MSYS2, the script that copies needed libraries to the
+		final install directory might not work because it needs Bash and
+		LDD. Set this flag to skip that part of the install, though the
+		final build might not work without manually copying the required
+		DLLs.
