@@ -22,70 +22,65 @@
  */
 
 #include "localbrowsemodel.h"
-#include "roles.h"
-#include "playqueuemodel.h"
-#include "widgets/icons.h"
 #include "gui/stdactions.h"
+#include "playqueuemodel.h"
+#include "roles.h"
 #include "support/utils.h"
+#include "widgets/icons.h"
 
-FileSystemProxyModel::FileSystemProxyModel(LocalBrowseModel *p)
-    : QSortFilterProxyModel(p)
-    , m(p)
+FileSystemProxyModel::FileSystemProxyModel(LocalBrowseModel* p)
+	: QSortFilterProxyModel(p), m(p)
 {
-    setSourceModel(p);
+	setSourceModel(p);
 }
 
-bool FileSystemProxyModel::filterAcceptsRow(int sourceRow, const QModelIndex &sourceParent) const
+bool FileSystemProxyModel::filterAcceptsRow(int sourceRow, const QModelIndex& sourceParent) const
 {
-    QModelIndex index = sourceModel()->index(sourceRow, 0, sourceParent);
-    QFileInfo info = m->fileInfo(index);
-    if (info.isDir()) {
-        return true;
-    }
-    QString name = info.fileName();
-    int pos = name.lastIndexOf(".");
-    if (-1==pos) {
-        return false;
-    }
-    return PlayQueueModel::constFileExtensions.contains(name.mid(pos+1).toLower());
+	QModelIndex index = sourceModel()->index(sourceRow, 0, sourceParent);
+	QFileInfo info = m->fileInfo(index);
+	if (info.isDir()) {
+		return true;
+	}
+	QString name = info.fileName();
+	int pos = name.lastIndexOf(".");
+	if (-1 == pos) {
+		return false;
+	}
+	return PlayQueueModel::constFileExtensions.contains(name.mid(pos + 1).toLower());
 }
 
-bool FileSystemProxyModel::lessThan(const QModelIndex &left, const QModelIndex &right) const
+bool FileSystemProxyModel::lessThan(const QModelIndex& left, const QModelIndex& right) const
 {
-    QFileInfo l = m->fileInfo(left);
-    QFileInfo r = m->fileInfo(right);
+	QFileInfo l = m->fileInfo(left);
+	QFileInfo r = m->fileInfo(right);
 
-    if (l.isDir() && !r.isDir()) {
-        return true;
-    }
-    if (!l.isDir() && r.isDir()) {
-        return false;
-    }
-    return Utils::compare(l.fileName(), r.fileName())<0;
+	if (l.isDir() && !r.isDir()) {
+		return true;
+	}
+	if (!l.isDir() && r.isDir()) {
+		return false;
+	}
+	return Utils::compare(l.fileName(), r.fileName()) < 0;
 }
 
-LocalBrowseModel::LocalBrowseModel(const QString &name, const QString &title, const QString &descr, const QIcon &icon, QObject *p)
-    : QFileSystemModel(p)
-    , pathName(name)
-    , pathTitle(title)
-    , pathDescr(descr)
-    , icn(icon)
+LocalBrowseModel::LocalBrowseModel(const QString& name, const QString& title, const QString& descr, const QIcon& icon, QObject* p)
+	: QFileSystemModel(p), pathName(name), pathTitle(title), pathDescr(descr), icn(icon)
 {
-    setFilter(QDir::Files|QDir::Dirs|QDir::NoDotAndDotDot|QDir::Drives);
+	setFilter(QDir::Files | QDir::Dirs | QDir::NoDotAndDotDot | QDir::Drives);
 }
 
-QVariant LocalBrowseModel::data(const QModelIndex &index, int role) const
+QVariant LocalBrowseModel::data(const QModelIndex& index, int role) const
 {
-    if (!index.isValid() || fileInfo(index).absoluteFilePath()==rootPath()) {
-        switch (role) {
-        case Cantata::Role_TitleText:
-            return title();
-        case Cantata::Role_SubText:
-            return descr();
-        case Qt::DecorationRole:
-            return icon();
-        }
-    }
+	if (!index.isValid() || fileInfo(index).absoluteFilePath() == rootPath()) {
+		switch (role) {
+		case Cantata::Role_TitleText:
+			return title();
+		case Cantata::Role_SubText:
+			return descr();
+		case Qt::DecorationRole:
+			return icon();
+		}
+	}
 
     switch (role) {
     case Qt::DecorationRole: {
@@ -104,7 +99,7 @@ QVariant LocalBrowseModel::data(const QModelIndex &index, int role) const
     }
     case Cantata::Role_Actions: {
         QVariant v;
-        v.setValue<QList<Action *>&>(QList<Action *>() << StdActions::self()->replacePlayQueueAction << StdActions::self()->appendToPlayQueueAction);
+        v.setValue<QList<Action*>&>(QList<Action*>() << StdActions::self()->replacePlayQueueAction << StdActions::self()->appendToPlayQueueAction);
         return v;
     }
     default:

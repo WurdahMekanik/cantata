@@ -29,7 +29,7 @@
 
 static int toggle_love;
 
-ScrobblingLove::ScrobblingLove(QWidget *p)
+ScrobblingLove::ScrobblingLove(QWidget* p)
     : ToolButton(p)
 {
     love = MonoIcon::icon(FontAwesome::hearto, Utils::monoIconColor());
@@ -49,7 +49,8 @@ void ScrobblingLove::love_function()
         Scrobbler::self()->love();
         toggle_love = 1;
         system("cantata-mpc love");
-    } else {
+    }
+    else {
         Scrobbler::self()->unlove();
         toggle_love = 0;
         system("cantata-mpc unlove");
@@ -60,12 +61,12 @@ void ScrobblingLove::love_function()
 void ScrobblingLove::songChanged(bool valid)
 {
     setEnabled(valid);
-	toggle_love=0;
+	toggle_love = 0;
     love = MonoIcon::icon(FontAwesome::hearto, Utils::monoIconColor());
     setIcon(love);
     setToolTip(tr("%1: Love   Current Track").arg(Scrobbler::self()->activeScrobbler()));
-    Scrobbler::self()->loveSent=false;
-    Scrobbler::self()->unloveSent=true;
+    Scrobbler::self()->loveSent = false;
+    Scrobbler::self()->unloveSent = true;
     scrobblerChanged();
 }
 
@@ -73,8 +74,8 @@ void ScrobblingLove::scrobblerChanged()
 {
     setIcon(isEnabled() && Scrobbler::self()->lovedTrack() ? loved : love);
     setToolTip(isEnabled() && Scrobbler::self()->lovedTrack()
-                ? tr("%1: UnLove Current Track").arg(Scrobbler::self()->activeScrobbler())
-                : tr("%1: Love   Current Track").arg(Scrobbler::self()->activeScrobbler()));
+            ? tr("%1: UnLove Current Track").arg(Scrobbler::self()->activeScrobbler())
+            : tr("%1: Love   Current Track").arg(Scrobbler::self()->activeScrobbler()));
 }
 
 void ScrobblingLove::setloveicon()

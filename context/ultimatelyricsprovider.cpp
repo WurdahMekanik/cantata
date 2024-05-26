@@ -33,195 +33,197 @@
 
 static QString noSpace(const QString &text)
 {
-    QString ret(text);
-    ret.remove(' ');
-    return ret;
+	QString ret(text);
+	ret.remove(' ');
+	return ret;
 }
 
-static QString firstChar(const QString &text)
+static QString firstChar(const QString& text)
 {
-    return text.isEmpty() ? text : text[0].toLower();
+	return text.isEmpty() ? text : text[0].toLower();
 }
 
-static QString titleCase(const QString &text)
+static QString titleCase(const QString& text)
 {
-    if (0==text.length()) {
-        return QString();
-    }
-    if (1==text.length()) {
-        return text[0].toUpper();
-    }
-    return text[0].toUpper() + text.right(text.length() - 1).toLower();
+	if (0 == text.length()) {
+		return QString();
+	}
+	if (1 == text.length()) {
+		return text[0].toUpper();
+	}
+	return text[0].toUpper() + text.right(text.length() - 1).toLower();
 }
 
 static QString urlEncode(QString str)
 {
-    str.replace(QLatin1Char('&'), QLatin1String("%26"));
-    str.replace(QLatin1Char('?'), QLatin1String("%3f"));
-    str.replace(QLatin1Char('+'), QLatin1String("%2b"));
-    return str;
+	str.replace(QLatin1Char('&'), QLatin1String("%26"));
+	str.replace(QLatin1Char('?'), QLatin1String("%3f"));
+	str.replace(QLatin1Char('+'), QLatin1String("%2b"));
+	return str;
 }
 
 UltimateLyricsProvider::UltimateLyricsProvider()
-    : enabled(true)
-    , relevance(0)
+	: enabled(true), relevance(0)
 {
 }
 
 UltimateLyricsProvider::~UltimateLyricsProvider()
 {
-    abort();
+	abort();
 }
 
 QString UltimateLyricsProvider::displayName() const
 {
-    QString n(name);
-    n.replace("(POLISH)", tr("(Polish Translations)"));
-    n.replace("(PORTUGUESE)", tr("(Portuguese Translations)"));
-    return n;
+	QString n(name);
+	n.replace("(POLISH)", tr("(Polish Translations)"));
+	n.replace("(PORTUGUESE)", tr("(Portuguese Translations)"));
+	return n;
 }
 
 void UltimateLyricsProvider::fetchInfo(int id, Song metadata, bool removeThe)
 {
-    QString artistFixed=metadata.basicArtist();
-    QString titleFixed=metadata.basicTitle();
+    QString artistFixed = metadata.basicArtist();
+    QString titleFixed = metadata.basicTitle();
     QString urlText(url);
 
-    if (removeThe && artistFixed.startsWith(constThe)) {
-        artistFixed=artistFixed.mid(constThe.length());
-    }
+	if (removeThe && artistFixed.startsWith(constThe)) {
+		artistFixed = artistFixed.mid(constThe.length());
+	}
 
-    if (QLatin1String("lyrics.wikia.com")==name) {
-        QUrl url(urlText);
-        QUrlQuery query;
+	if (QLatin1String("lyrics.wikia.com") == name) {
+		QUrl url(urlText);
+		QUrlQuery query;
 
-        query.addQueryItem(QLatin1String("artist"), artistFixed);
-        query.addQueryItem(QLatin1String("song"), titleFixed);
-        query.addQueryItem(QLatin1String("func"), QLatin1String("getSong"));
-        query.addQueryItem(QLatin1String("fmt"), QLatin1String("xml"));
-        url.setQuery(query);
+		query.addQueryItem(QLatin1String("artist"), artistFixed);
+		query.addQueryItem(QLatin1String("song"), titleFixed);
+		query.addQueryItem(QLatin1String("func"), QLatin1String("getSong"));
+		query.addQueryItem(QLatin1String("fmt"), QLatin1String("xml"));
+		url.setQuery(query);
 
-        NetworkJob *reply = NetworkAccessManager::self()->get(url);
-        requests[reply] = id;
-        connect(reply, SIGNAL(finished()), this, SLOT(wikiMediaSearchResponse()));
-        return;
-    }
+		NetworkJob* reply = NetworkAccessManager::self()->get(url);
+		requests[reply] = id;
+		connect(reply, SIGNAL(finished()), this, SLOT(wikiMediaSearchResponse()));
+		return;
+	}
 
-    metadata.priority = removeThe ? 1 : 0; // HACK Use this to indicate if searching without 'The '
-    songs.insert(id, metadata);
+	metadata.priority = removeThe ? 1 : 0;// HACK Use this to indicate if searching without 'The '
+	songs.insert(id, metadata);
 
-    // Fill in fields in the URL
-    bool urlContainsDetails=urlText.contains(QLatin1Char('{'));
-    if (urlContainsDetails) {
-        doUrlReplace(constArtistArg, artistFixed, urlText);
-        doUrlReplace(constArtistLowerArg, artistFixed.toLower(), urlText);
-        doUrlReplace(constArtistLowerNoSpaceArg, noSpace(artistFixed.toLower()), urlText);
-        doUrlReplace(constArtistFirstCharArg, firstChar(artistFixed), urlText);
-        doUrlReplace(constAlbumArg, metadata.album, urlText);
-        doUrlReplace(constAlbumLowerArg, metadata.album.toLower(), urlText);
-        doUrlReplace(constAlbumLowerNoSpaceArg, noSpace(metadata.album.toLower()), urlText);
-        doUrlReplace(constTitleArg, titleFixed, urlText);
-        doUrlReplace(constTitleLowerArg, titleFixed.toLower(), urlText);
-        doUrlReplace(constTitleCaseArg, titleCase(titleFixed), urlText);
-        doUrlReplace(constYearArg, QString::number(metadata.year), urlText);
-        doUrlReplace(constTrackNoArg, QString::number(metadata.track), urlText);
-    }
+	// Fill in fields in the URL
+	bool urlContainsDetails = urlText.contains(QLatin1Char('{'));
+	if (urlContainsDetails) {
+		doUrlReplace(constArtistArg, artistFixed, urlText);
+		doUrlReplace(constArtistLowerArg, artistFixed.toLower(), urlText);
+		doUrlReplace(constArtistLowerNoSpaceArg, noSpace(artistFixed.toLower()), urlText);
+		doUrlReplace(constArtistFirstCharArg, firstChar(artistFixed), urlText);
+		doUrlReplace(constAlbumArg, metadata.album, urlText);
+		doUrlReplace(constAlbumLowerArg, metadata.album.toLower(), urlText);
+		doUrlReplace(constAlbumLowerNoSpaceArg, noSpace(metadata.album.toLower()), urlText);
+		doUrlReplace(constTitleArg, titleFixed, urlText);
+		doUrlReplace(constTitleLowerArg, titleFixed.toLower(), urlText);
+		doUrlReplace(constTitleCaseArg, titleCase(titleFixed), urlText);
+		doUrlReplace(constYearArg, QString::number(metadata.year), urlText);
+		doUrlReplace(constTrackNoArg, QString::number(metadata.track), urlText);
+	}
 
-    // For some reason Qt messes up the ? -> %3F and & -> %26 conversions - by placing 25 after the %
-    // So, try and revert this...
-    QUrl url(urlText);
+	// For some reason Qt messes up the ? -> %3F and & -> %26 conversions - by placing 25 after the %
+	// So, try and revert this...
+	QUrl url(urlText);
 
-    if (urlContainsDetails) {
-        QByteArray data=url.toEncoded();
-        data.replace("%253F", "%3F");
-        data.replace("%253f", "%3f");
-        data.replace("%2526", "%26");
-        url=QUrl::fromEncoded(data, QUrl::StrictMode);
-    }
+	if (urlContainsDetails) {
+		QByteArray data = url.toEncoded();
+		data.replace("%253F", "%3F");
+		data.replace("%253f", "%3f");
+		data.replace("%2526", "%26");
+		url = QUrl::fromEncoded(data, QUrl::StrictMode);
+	}
 
-    QNetworkRequest req(url);
-    req.setRawHeader("User-Agent", "Mozilla/5.0 (X11; Linux i686; rv:6.0) Gecko/20100101 Firefox/6.0");
-    NetworkJob *reply = NetworkAccessManager::self()->get(req);
-    requests[reply] = id;
-    connect(reply, SIGNAL(finished()), this, SLOT(lyricsFetched()));
+	QNetworkRequest req(url);
+	req.setRawHeader("User-Agent", "Mozilla/5.0 (X11; Linux i686; rv:6.0) Gecko/20100101 Firefox/6.0");
+	NetworkJob* reply = NetworkAccessManager::self()->get(req);
+	requests[reply] = id;
+	connect(reply, SIGNAL(finished()), this, SLOT(lyricsFetched()));
 }
 
 void UltimateLyricsProvider::abort()
 {
-    QHash<NetworkJob *, int>::ConstIterator it(requests.constBegin());
-    QHash<NetworkJob *, int>::ConstIterator end(requests.constEnd());
+	QHash<NetworkJob*, int>::ConstIterator it(requests.constBegin());
+	QHash<NetworkJob*, int>::ConstIterator end(requests.constEnd());
 
-    for (; it!=end; ++it) {
-        it.key()->cancelAndDelete();
-    }
-    requests.clear();
-    songs.clear();
+	for (; it != end; ++it) {
+		it.key()->cancelAndDelete();
+	}
+	requests.clear();
+	songs.clear();
 }
 
 void UltimateLyricsProvider::wikiMediaSearchResponse()
 {
-    NetworkJob *reply = qobject_cast<NetworkJob*>(sender());
-    if (!reply) {
-        return;
-    }
+	NetworkJob* reply = qobject_cast<NetworkJob*>(sender());
+	if (!reply) {
+		return;
+	}
 
-    int id = requests.take(reply);
-    reply->deleteLater();
+	int id = requests.take(reply);
+	reply->deleteLater();
 
-    if (!reply->ok()) {
-        Song song=songs.take(id);
-        if (tryWithoutThe(song)) {
-            fetchInfo(id, song, true);
-        } else {
-            emit lyricsReady(id, QString());
-        }
-        return;
-    }
+	if (!reply->ok()) {
+		Song song = songs.take(id);
+		if (tryWithoutThe(song)) {
+			fetchInfo(id, song, true);
+		}
+		else {
+			emit lyricsReady(id, QString());
+		}
+		return;
+	}
 
-    QUrl url;
-    QXmlStreamReader doc(reply->actualJob());
-    while (!doc.atEnd()) {
-        doc.readNext();
-        if (doc.isStartElement() && QLatin1String("url")==doc.name()) {
-            QString lyricsUrl=doc.readElementText();
-            if (!lyricsUrl.contains(QLatin1String("action=edit"))) {
-                url=QUrl::fromEncoded(lyricsUrl.toUtf8()).toString();
-            }
-            break;
-        }
-    }
+	QUrl url;
+	QXmlStreamReader doc(reply->actualJob());
+	while (!doc.atEnd()) {
+		doc.readNext();
+		if (doc.isStartElement() && QLatin1String("url") == doc.name()) {
+			QString lyricsUrl = doc.readElementText();
+			if (!lyricsUrl.contains(QLatin1String("action=edit"))) {
+				url = QUrl::fromEncoded(lyricsUrl.toUtf8()).toString();
+			}
+			break;
+		}
+	}
 
-    if (url.isValid()) {
-        QString path=url.path();
-        QByteArray u=url.scheme().toLatin1()+"://"+url.host().toLatin1()+"/api.php?action=query&prop=revisions&rvprop=content&format=xml&titles=";
-        QByteArray titles=QUrl::toPercentEncoding(path.startsWith(QLatin1Char('/')) ? path.mid(1) : path).replace('+', "%2b");
-        NetworkJob *reply = NetworkAccessManager::self()->get(QUrl::fromEncoded(u+titles));
-        requests[reply] = id;
-        connect(reply, SIGNAL(finished()), this, SLOT(wikiMediaLyricsFetched()));
-    } else {
-        emit lyricsReady(id, QString());
-    }
+	if (url.isValid()) {
+		QString path = url.path();
+		QByteArray u = url.scheme().toLatin1() + "://" + url.host().toLatin1() + "/api.php?action=query&prop=revisions&rvprop=content&format=xml&titles=";
+		QByteArray titles = QUrl::toPercentEncoding(path.startsWith(QLatin1Char('/')) ? path.mid(1) : path).replace('+', "%2b");
+		NetworkJob* reply = NetworkAccessManager::self()->get(QUrl::fromEncoded(u + titles));
+		requests[reply] = id;
+		connect(reply, SIGNAL(finished()), this, SLOT(wikiMediaLyricsFetched()));
+	}
+	else {
+		emit lyricsReady(id, QString());
+	}
 }
 
 void UltimateLyricsProvider::wikiMediaLyricsFetched()
 {
-    NetworkJob *reply = qobject_cast<NetworkJob*>(sender());
-    if (!reply) {
-        return;
-    }
+	NetworkJob* reply = qobject_cast<NetworkJob*>(sender());
+	if (!reply) {
+		return;
+	}
 
-    int id = requests.take(reply);
-    reply->deleteLater();
+	int id = requests.take(reply);
+	reply->deleteLater();
 
-    if (!reply->ok()) {
-        Song song=songs.take(id);
-        if (tryWithoutThe(song)) {
-            fetchInfo(id, song, true);
-        } else {
-            emit lyricsReady(id, QString());
-        }
-        return;
-    }
+	if (!reply->ok()) {
+		Song song = songs.take(id);
+		if (tryWithoutThe(song)) {
+			fetchInfo(id, song, true);
+		}
+		else {
+			emit lyricsReady(id, QString());
+		}
+		return;
+	}
 
     QString contents = QString::fromLatin1(reply->readAll()).replace("<br />", "<br/>");
     DBUG << name << "response" << contents;
@@ -230,93 +232,96 @@ void UltimateLyricsProvider::wikiMediaLyricsFetched()
 
 void UltimateLyricsProvider::lyricsFetched()
 {
-    NetworkJob *reply = qobject_cast<NetworkJob*>(sender());
-    if (!reply) {
-        return;
-    }
+	NetworkJob* reply = qobject_cast<NetworkJob*>(sender());
+	if (!reply) {
+		return;
+	}
 
-    int id = requests.take(reply);
-    reply->deleteLater();
-    Song song=songs.take(id);
+	int id = requests.take(reply);
+	reply->deleteLater();
+	Song song = songs.take(id);
 
-    if (!reply->ok()) {
-        //emit Finished(id);
-        if (tryWithoutThe(song)) {
-            fetchInfo(id, song, true);
-        } else {
-            emit lyricsReady(id, QString());
-        }
-        return;
-    }
+	if (!reply->ok()) {
+		//emit Finished(id);
+		if (tryWithoutThe(song)) {
+			fetchInfo(id, song, true);
+		}
+		else {
+			emit lyricsReady(id, QString());
+		}
+		return;
+	}
 
     const QString originalContent = QString::fromLatin1(reply->readAll()).replace("<br />", "<br/>");
 
-    DBUG << name << "response" << originalContent;
-    // Check for invalid indicators
-    for (const QString &indicator: invalidIndicators) {
-        if (originalContent.contains(indicator)) {
-            //emit Finished(id);
-            DBUG << name << "invalid";
-            if (tryWithoutThe(song)) {
-                fetchInfo(id, song, true);
-            } else {
-                emit lyricsReady(id, QString());
-            }
-            return;
-        }
-    }
+	DBUG << name << "response" << originalContent;
+	// Check for invalid indicators
+	for (const QString& indicator : invalidIndicators) {
+		if (originalContent.contains(indicator)) {
+			//emit Finished(id);
+			DBUG << name << "invalid";
+			if (tryWithoutThe(song)) {
+				fetchInfo(id, song, true);
+			}
+			else {
+				emit lyricsReady(id, QString());
+			}
+			return;
+		}
+	}
 
-    QString lyrics;
+	QString lyrics;
 
-    // Apply extract rules
-    for (const Rule& rule: extractRules) {
-        QString content = originalContent;
-        applyExtractRule(rule, content, song);
-        #ifndef Q_OS_WIN
-        content.replace(QLatin1String("\r"), QLatin1String(""));
-        #endif
-        content=content.trimmed();
+	// Apply extract rules
+	for (const Rule& rule : extractRules) {
+		QString content = originalContent;
+		applyExtractRule(rule, content, song);
+#ifndef Q_OS_WIN
+		content.replace(QLatin1String("\r"), QLatin1String(""));
+#endif
+		content = content.trimmed();
 
-        if (!content.isEmpty()) {
-            lyrics = content;
-            break;
-        }
-    }
+		if (!content.isEmpty()) {
+			lyrics = content;
+			break;
+		}
+	}
 
-    // Apply exclude rules
-    for (const Rule& rule: excludeRules) {
-        applyExcludeRule(rule, lyrics, song);
-    }
+	// Apply exclude rules
+	for (const Rule& rule : excludeRules) {
+		applyExcludeRule(rule, lyrics, song);
+	}
 
-    lyrics=lyrics.trimmed();
-    lyrics.replace("<br/>\n", "<br/>");
-    lyrics.replace("<br>\n", "<br/>");
-    DBUG << name << (lyrics.isEmpty() ? "empty" : "succeeded");
-    if (lyrics.isEmpty() && tryWithoutThe(song)) {
-        fetchInfo(id, song, true);
-    } else {
-        emit lyricsReady(id, lyrics);
-    }
+	lyrics = lyrics.trimmed();
+	lyrics.replace("<br/>\n", "<br/>");
+	lyrics.replace("<br>\n", "<br/>");
+	DBUG << name << (lyrics.isEmpty() ? "empty" : "succeeded");
+	if (lyrics.isEmpty() && tryWithoutThe(song)) {
+		fetchInfo(id, song, true);
+	}
+	else {
+		emit lyricsReady(id, lyrics);
+	}
 }
 
-QString UltimateLyricsProvider::extract(const QString &source, const QString &begin, const QString &end, bool isTag)
+QString UltimateLyricsProvider::extract(const QString& source, const QString& begin, const QString& end, bool isTag)
 {
     DBUG << "Looking for" << begin << end;
     int beginIdx = source.indexOf(begin, 0, Qt::CaseInsensitive);
-    bool skipTagClose=false;
+    bool skipTagClose = false;
 
-    if (-1==beginIdx && isTag) {
+    if (-1 == beginIdx && isTag) {
         beginIdx = source.indexOf(QString(begin).remove(">"), 0, Qt::CaseInsensitive);
-        skipTagClose=true;
+        skipTagClose = true;
     }
-    if (-1==beginIdx) {
+    if (-1 == beginIdx) {
         DBUG << "Failed to find begin";
         return QString();
     }
     if (skipTagClose) {
-        int closeIdx=source.indexOf(">", beginIdx);
-        if (-1!=closeIdx) {
-            beginIdx=closeIdx+1;
+        int closeIdx = source.indexOf(">", beginIdx);
+        if (-1 != closeIdx) {
+            beginIdx = closeIdx + 1;
         } else {
             beginIdx += begin.length();
         }
@@ -325,7 +330,7 @@ QString UltimateLyricsProvider::extract(const QString &source, const QString &be
     }
 
     int endIdx = source.indexOf(end, beginIdx, Qt::CaseInsensitive);
-    if (-1==endIdx && QLatin1String("null")!=end) {
+    if (-1 == endIdx && QLatin1String("null") != end) {
         DBUG << "Failed to find end";
         return QString();
     }
@@ -334,7 +339,7 @@ QString UltimateLyricsProvider::extract(const QString &source, const QString &be
     return source.mid(beginIdx, endIdx - beginIdx - 1);
 }
 
-QString UltimateLyricsProvider::extractXmlTag(const QString &source, const QString &tag)
+QString UltimateLyricsProvider::extractXmlTag(const QString& source, const QString& tag)
 {
     DBUG << "Looking for" << tag;
     QRegularExpressionMatch tag_match = tag_regexp.match(tag);
@@ -347,17 +352,17 @@ QString UltimateLyricsProvider::extractXmlTag(const QString &source, const QStri
     return extract(source, tag, "</" + tag_match.captured(1) + ">", true);
 }
 
-QString UltimateLyricsProvider::exclude(const QString &source, const QString &begin, const QString &end)
+QString UltimateLyricsProvider::exclude(const QString& source, const QString& begin, const QString& end)
 {
     DBUG << "Looking for" << begin << end;
     int beginIdx = source.indexOf(begin, 0, Qt::CaseInsensitive);
-    if (-1==beginIdx) {
+    if (-1 == beginIdx) {
         DBUG << "Failed to find begin";
         return source;
     }
 
     int endIdx = source.indexOf(end, beginIdx + begin.length(), Qt::CaseInsensitive);
-    if (-1==endIdx) {
+    if (-1 == endIdx) {
         DBUG << "Failed to find end";
         return source;
     }
@@ -365,7 +370,7 @@ QString UltimateLyricsProvider::exclude(const QString &source, const QString &be
     return source.left(beginIdx) + source.right(source.length() - endIdx - end.length());
 }
 
-QString UltimateLyricsProvider::excludeXmlTag(const QString &source, const QString &tag)
+QString UltimateLyricsProvider::excludeXmlTag(const QString& source, const QString& tag)
 {
     QRegularExpressionMatch tag_match = tag_regexp.match(tag);
     if (!tag_match.hasMatch()) {
@@ -375,9 +380,9 @@ QString UltimateLyricsProvider::excludeXmlTag(const QString &source, const QStri
     return exclude(source, tag, "</" + tag_match.captured(1) + ">");
 }
 
-void UltimateLyricsProvider::applyExtractRule(const UltimateLyricsProvider::Rule &rule, QString &content, const Song &song)
+void UltimateLyricsProvider::applyExtractRule(const UltimateLyricsProvider::Rule& rule, QString& content, const Song& song)
 {
-    for (const UltimateLyricsProvider::RuleItem &item: rule) {
+    for (const UltimateLyricsProvider::RuleItem& item: rule) {
         if (item.second.isNull()) {
             content = extractXmlTag(content, doTagReplace(item.first, song));
         } else {
@@ -386,9 +391,9 @@ void UltimateLyricsProvider::applyExtractRule(const UltimateLyricsProvider::Rule
     }
 }
 
-void UltimateLyricsProvider::applyExcludeRule(const UltimateLyricsProvider::Rule &rule, QString &content, const Song &song)
+void UltimateLyricsProvider::applyExcludeRule(const UltimateLyricsProvider::Rule& rule, QString& content, const Song& song)
 {
-    for (const UltimateLyricsProvider::RuleItem &item: rule) {
+    for (const UltimateLyricsProvider::RuleItem& item: rule) {
         if (item.second.isNull()) {
             content = excludeXmlTag(content, doTagReplace(item.first, song));
         } else {
@@ -397,15 +402,15 @@ void UltimateLyricsProvider::applyExcludeRule(const UltimateLyricsProvider::Rule
     }
 }
 
-bool UltimateLyricsProvider::tryWithoutThe(const Song &s)
+bool UltimateLyricsProvider::tryWithoutThe(const Song& s)
 {
-    return 0==s.priority && s.basicArtist().startsWith(constThe);
+    return 0 == s.priority && s.basicArtist().startsWith(constThe);
 }
 
-QString UltimateLyricsProvider::doTagReplace(QString str, const Song &song)
+QString UltimateLyricsProvider::doTagReplace(QString str, const Song& song)
 {
     if (str.contains(u'{')) {
-        QString artistFixed=song.basicArtist();
+        QString artistFixed = song.basicArtist();
         str.replace(constArtistArg, artistFixed);
         str.replace(constArtistFirstCharArg, firstChar(artistFixed));
         str.replace(constAlbumArg, song.album);
@@ -416,19 +421,19 @@ QString UltimateLyricsProvider::doTagReplace(QString str, const Song &song)
     return str;
 }
 
-void UltimateLyricsProvider::doUrlReplace(const QString &tag, const QString &value, QString &u) const
+void UltimateLyricsProvider::doUrlReplace(const QString& tag, const QString& value, QString& u) const
 {
-    if (!u.contains(tag)) {
-        return;
-    }
+	if (!u.contains(tag)) {
+		return;
+	}
 
-    // Apply URL character replacement
-    QString valueCopy(value);
-    for (const UltimateLyricsProvider::UrlFormat& format: urlFormats) {
-        QRegularExpression re("[" + QRegularExpression::escape(format.first) + "]");
-        valueCopy.replace(re, format.second);
-    }
-    u.replace(tag, urlEncode(valueCopy), Qt::CaseInsensitive);
+	// Apply URL character replacement
+	QString valueCopy(value);
+	for (const UltimateLyricsProvider::UrlFormat& format : urlFormats) {
+		QRegularExpression re("[" + QRegularExpression::escape(format.first) + "]");
+		valueCopy.replace(re, format.second);
+	}
+	u.replace(tag, urlEncode(valueCopy), Qt::CaseInsensitive);
 }
 
 #include "moc_ultimatelyricsprovider.cpp"
