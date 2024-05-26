@@ -26,19 +26,17 @@
 
 #include "emptyspinbox.h"
 
-class TagSpinBox : public EmptySpinBox
-{
-    Q_OBJECT
+class TagSpinBox : public EmptySpinBox {
+	Q_OBJECT
 public:
-    static QString variousStr() { return variousText; }
+	static QString variousStr();
 
-    TagSpinBox(QWidget *parent);
-    QSize sizeHint() const override;
-    void setVarious(bool v);
+	TagSpinBox(QWidget* parent);
+	QSize sizeHint() const override;
+	void setVarious(bool v);
 
 private:
-    inline static QString variousText;
-    bool isVarious;
+	bool isVarious;
 };
 
 #endif

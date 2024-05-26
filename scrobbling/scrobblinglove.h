@@ -28,9 +28,8 @@
 #include "widgets/toolbutton.h"
 #include <QIcon>
 
-class ScrobblingLove : public ToolButton
-{
-    Q_OBJECT
+class ScrobblingLove : public ToolButton {
+	Q_OBJECT
 public:
     ScrobblingLove(QWidget *p);
     ~ScrobblingLove() override { }
@@ -43,8 +42,8 @@ private Q_SLOTS:
     void scrobblerChanged();
 
 private:
-    QIcon love;
-    QIcon loved;
+	QIcon love;
+	QIcon loved;
 };
 
 #endif

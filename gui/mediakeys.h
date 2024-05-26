@@ -24,8 +24,8 @@
 #ifndef MEDIA_KEYS_H
 #define MEDIA_KEYS_H
 
-#include <qglobal.h>
 #include "config.h"
+#include <qglobal.h>
 
 class QxtMediaKeys;
 class MultiMediaKeysInterface;
@@ -34,21 +34,20 @@ class MultiMediaKeysInterface;
 // #define CANTATA_USE_QXT_MEDIAKEYS
 #endif
 
-class MediaKeys
-{
+class MediaKeys {
 public:
-    static void enableDebug();
-    static MediaKeys * self();
+	static void enableDebug();
+	static MediaKeys* self();
 
-    MediaKeys();
-    ~MediaKeys();
+	MediaKeys();
+	~MediaKeys();
 
-    void start();
-    void stop();
+	void start();
+	void stop();
 
 private:
-    bool activate(MultiMediaKeysInterface *iface);
-    void deactivate(MultiMediaKeysInterface *iface);
+	bool activate(MultiMediaKeysInterface* iface);
+	void deactivate(MultiMediaKeysInterface* iface);
 
 private:
     #ifdef CANTATA_USE_QXT_MEDIAKEYS

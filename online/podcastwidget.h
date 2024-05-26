@@ -24,21 +24,20 @@
 #ifndef PODCAST_WIDGET_H
 #define PODCAST_WIDGET_H
 
-#include <QWidget>
-#include "widgets/singlepagewidget.h"
 #include "podcastservice.h"
+#include "widgets/singlepagewidget.h"
+#include <QWidget>
 
 class Action;
 class ProxyModel;
 
-class PodcastWidget : public SinglePageWidget
-{
-    Q_OBJECT
+class PodcastWidget : public SinglePageWidget {
+	Q_OBJECT
 public:
-    PodcastWidget(PodcastService *s, QWidget *p);
-    ~PodcastWidget() override;
-    QStringList selectedFiles(bool allowPlaylists) const override;
-    QList<Song> selectedSongs(bool allowPlaylists) const override;
+	PodcastWidget(PodcastService* s, QWidget* p);
+	~PodcastWidget() override;
+	QStringList selectedFiles(bool allowPlaylists) const override;
+	QList<Song> selectedSongs(bool allowPlaylists) const override;
 
 private Q_SLOTS:
     void headerClicked(int level);
@@ -55,10 +54,10 @@ private Q_SLOTS:
     void refreshPodcast();
 
 private:
-    void doSearch() override;
-    void refresh() override;
-    void doRefresh(bool singleOnly);
-    void controlActions() override;
+	void doSearch() override;
+	void refresh() override;
+	void doRefresh(bool singleOnly);
+	void controlActions() override;
 
 private:
     PodcastService *srv;

@@ -25,94 +25,69 @@
 #define ULTIMATELYRICSPROVIDER_H
 
 #include "mpd-interface/song.h"
+#include <QHash>
+#include <QMap>
 #include <QObject>
 #include <QPair>
 #include <QStringList>
-#include <QHash>
-#include <QMap>
-#include <QRegularExpression>
 
 using namespace Qt::Literals::StringLiterals;
 
 class NetworkJob;
 
 class UltimateLyricsProvider : public QObject {
-    Q_OBJECT
+	Q_OBJECT
 
 public:
-    static void enableDebug() { debugEnabled = true; }
+	static void enableDebug();
 
-    UltimateLyricsProvider();
-    ~UltimateLyricsProvider() override;
+	UltimateLyricsProvider();
+	~UltimateLyricsProvider() override;
 
-    typedef QPair<QString, QString> RuleItem;
-    typedef QList<RuleItem> Rule;
-    typedef QPair<QString, QString> UrlFormat;
+	typedef QPair<QString, QString> RuleItem;
+	typedef QList<RuleItem> Rule;
+	typedef QPair<QString, QString> UrlFormat;
 
-    void setName(const QString &n) { name = n; }
-    void setUrl(const QString &u) { url = u; }
-    void setCharset(const QString &c) { charset = c; }
-    void setRelevance(int r) { relevance = r; }
-    void addUrlFormat(const QString &replace, const QString &with) { urlFormats << UrlFormat(replace, with); }
-    void addExtractRule(const Rule &rule) { extractRules << rule; }
-    void addExcludeRule(const Rule &rule) { excludeRules << rule; }
-    void addInvalidIndicator(const QString &indicator) { invalidIndicators << indicator; }
-    QString getName() const { return name; }
-    QString displayName() const;
-    int getRelevance() const { return relevance; }
-    void fetchInfo(int id, Song metadata, bool removeThe=false);
-    bool isEnabled() const { return enabled; }
-    void setEnabled(bool e) { enabled = e; }
-    void abort();
+	void setName(const QString& n) { name = n; }
+	void setUrl(const QString& u) { url = u; }
+	void setCharset(const QString& c) { charset = c; }
+	void setRelevance(int r) { relevance = r; }
+	void addUrlFormat(const QString& replace, const QString& with) { urlFormats << UrlFormat(replace, with); }
+	void addExtractRule(const Rule& rule) { extractRules << rule; }
+	void addExcludeRule(const Rule& rule) { excludeRules << rule; }
+	void addInvalidIndicator(const QString& indicator) { invalidIndicators << indicator; }
+	QString getName() const { return name; }
+	QString displayName() const;
+	int getRelevance() const { return relevance; }
+	void fetchInfo(int id, Song metadata, bool removeThe = false);
+	bool isEnabled() const { return enabled; }
+	void setEnabled(bool e) { enabled = e; }
+	void abort();
 
 Q_SIGNALS:
-    void lyricsReady(int id, const QString &data);
+	void lyricsReady(int id, const QString& data);
 
 private Q_SLOTS:
-    void wikiMediaSearchResponse();
-    void wikiMediaLyricsFetched();
-    void lyricsFetched();
+	void wikiMediaSearchResponse();
+	void wikiMediaLyricsFetched();
+	void lyricsFetched();
 
 private:
-    static QString extract(const QString &source, const QString &begin, const QString &end, bool isTag=false);
-    static QString extractXmlTag(const QString &source, const QString &tag);
-    static QString exclude(const QString &source, const QString &begin, const QString &end);
-    static QString excludeXmlTag(const QString &source, const QString &tag);
-    static void applyExtractRule(const UltimateLyricsProvider::Rule &rule, QString &content, const Song &song);
-    static void applyExcludeRule(const UltimateLyricsProvider::Rule &rule, QString &content, const Song &song);
-    static bool tryWithoutThe(const Song &s);
-    static QString doTagReplace(QString str, const Song &song);
+	QString doTagReplace(QString str, const Song& song, bool doAll = true);
+	void doUrlReplace(const QString& tag, const QString& value, QString& u) const;
 
-    void doUrlReplace(const QString &tag, const QString &value, QString &u) const;
-
-    inline static bool debugEnabled = false;
-    inline static const QString constArtistArg = u"{Artist}"_s;
-    inline static const QString constArtistLowerArg = u"{artist}"_s;
-    inline static const QString constArtistLowerNoSpaceArg = u"{artist2}"_s;
-    inline static const QString constArtistFirstCharArg = u"{a}"_s;
-    inline static const QString constAlbumArg = u"{Album}"_s;
-    inline static const QString constAlbumLowerArg = u"{album}"_s;
-    inline static const QString constAlbumLowerNoSpaceArg = u"{album2}"_s;
-    inline static const QString constTitleLowerArg = u"{title}"_s;
-    inline static const QString constTitleArg = u"{Title}"_s;
-    inline static const QString constTitleCaseArg = u"{Title2}"_s;
-    inline static const QString constYearArg = u"{year}"_s;
-    inline static const QString constTrackNoArg = u"{track}"_s;
-    inline static const QString constThe = u"The "_s;
-        // ಠ_ಠ
-    inline static const QRegularExpression tag_regexp = QRegularExpression("<(\\w+).*>");
-
-    bool enabled;
-    QHash<NetworkJob *, int> requests;
-    QMap<int, Song> songs;
-    QString name;
-    QString url;
-    QString charset;
-    int relevance;
-    QList<UrlFormat> urlFormats;
-    QList<Rule> extractRules;
-    QList<Rule> excludeRules;
-    QStringList invalidIndicators;
+private:
+	bool enabled;
+	QHash<NetworkJob*, int> requests;
+	QMap<int, Song> songs;
+	QString name;
+	QString url;
+	QString charset;
+	int relevance;
+	QList<UrlFormat> urlFormats;
+	QList<Rule> extractRules;
+	QList<Rule> excludeRules;
+	QStringList invalidIndicators;
 };
 
-#endif // ULTIMATELYRICSPROVIDER_H
+#endif// ULTIMATELYRICSPROVIDER_H
