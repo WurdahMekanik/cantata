@@ -27,7 +27,6 @@
 #include "support/action.h"
 #include "support/configuration.h"
 #include "support/messagebox.h"
-#include "support/monoicon.h"
 #include "support/utils.h"
 #include "widgets/icons.h"
 #include "widgets/itemview.h"

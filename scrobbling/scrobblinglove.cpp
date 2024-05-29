@@ -24,7 +24,6 @@
 #include <stdlib.h>
 #include "scrobblinglove.h"
 #include "scrobbler.h"
-#include "support/monoicon.h"
 #include "support/utils.h"
 
 static int toggle_love;
