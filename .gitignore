@@ -9,6 +9,7 @@ CMakeFiles/
 *_autogen/
 build/
 build-cantata*
+mac/cantata.icns
 
 *.BAK
 *.a
