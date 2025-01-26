@@ -72,10 +72,10 @@ else(PKG_CONFIG_EXECUTABLE)
     ELSE(NOT WIN32)
 
       # 1. get all possible libnames
-      SET(args PATHS ${KDE4_LIB_DIR} ${LIB_INSTALL_DIR})             
-      SET(newargs "")               
-      SET(libnames_release "")      
-      SET(libnames_debug "")        
+      SET(args PATHS ${KDE4_LIB_DIR} ${LIB_INSTALL_DIR})
+      SET(newargs "")
+      SET(libnames_release "")
+      SET(libnames_debug "")
 
       LIST(LENGTH args listCount)
 
@@ -123,7 +123,7 @@ else(PKG_CONFIG_EXECUTABLE)
       MARK_AS_ADVANCED(TAGLIB_LIBRARIES_DEBUG)
 
     ENDIF(NOT WIN32)
-  
+
   INCLUDE(FindPackageMessage)
   INCLUDE(FindPackageHandleStandardArgs)
   FIND_PACKAGE_HANDLE_STANDARD_ARGS(Taglib DEFAULT_MSG TAGLIB_INCLUDES TAGLIB_LIBRARIES)
