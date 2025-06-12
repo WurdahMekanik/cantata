@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.0)
+cmake_minimum_required(VERSION 3.10)
 project(cantata)
 cmake_policy(SET CMP0020 NEW)
 
@@ -212,7 +212,10 @@ add_definitions(${Qt6Widgets_DEFINITIONS} ${Qt6Network_DEFINITIONS} ${Qt6Xml_DEF
 
 if (APPLE OR WIN32 OR HAIKU)
     get_target_property(QT_QMAKE_EXECUTABLE Qt6::qmake IMPORTED_LOCATION)
-    exec_program(${QT_QMAKE_EXECUTABLE} ARGS -query QT_INSTALL_TRANSLATIONS OUTPUT_VARIABLE QT_TRANSLATIONS_DIR)
+    execute_process(
+        COMMAND "${QT_QMAKE_EXECUTABLE}" -query QT_INSTALL_TRANSLATIONS
+        OUTPUT_VARIABLE QT_TRANSLATIONS_DIR
+    )
 else ()
     find_package(Qt6DBus REQUIRED)
     set(QT_QTDBUS_FOUND 1) # required for config.h !!!
@@ -368,6 +371,7 @@ if (TAGLIB_FOUND)
     set(CANTATA_SRCS ${CANTATA_SRCS}  tags/tageditor.cpp tags/trackorganiser.cpp devices/filenameschemedialog.cpp widgets/tagspinbox.cpp)
 
     # Cantata still links to taglib, even if external tag reader/writer is used, because JamendoService uses taglib for ID3 genres.
+    string(STRIP ${TAGLIB_LIBRARIES} TAGLIB_LIBRARIES)
     set(CANTATA_LIBS ${CANTATA_LIBS} ${TAGLIB_LIBRARIES})
     include_directories(${TAGLIB_INCLUDES})
     if (APPLE OR OPENBSD)

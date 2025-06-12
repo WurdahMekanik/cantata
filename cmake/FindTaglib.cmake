@@ -24,22 +24,29 @@ find_package(PkgConfig)
 
 # if pkg-config has been found
 if(PKG_CONFIG_EXECUTABLE)
-
-  exec_program(${PKG_CONFIG_EXECUTABLE} ARGS --modversion taglib RETURN_VALUE _return_VALUE OUTPUT_VARIABLE TAGLIB_VERSION)
-
+  execute_process(
+    COMMAND "${PKG_CONFIG_EXECUTABLE}" --modversion taglib
+    OUTPUT_VARIABLE TAGLIB_VERSION
+    RESULT_VARIABLE _return_VALUE
+  )
   if(TAGLIB_VERSION VERSION_LESS "${TAGLIB_MIN_VERSION}")
-     message(STATUS "TagLib version too old: version searched :${TAGLIB_MIN_VERSION}, found ${TAGLIB_VERSION}")
-     set(TAGLIB_FOUND FALSE)
+    message(STATUS "TagLib version too old: version searched :${TAGLIB_MIN_VERSION}, found ${TAGLIB_VERSION}")
+    set(TAGLIB_FOUND FALSE)
   else(TAGLIB_VERSION VERSION_LESS "${TAGLIB_MIN_VERSION}")
-
-     exec_program(${PKG_CONFIG_EXECUTABLE} ARGS --libs taglib RETURN_VALUE _return_VALUE OUTPUT_VARIABLE TAGLIB_LIBRARIES)
-
-     exec_program(${PKG_CONFIG_EXECUTABLE} ARGS --cflags taglib RETURN_VALUE _return_VALUE OUTPUT_VARIABLE TAGLIB_CFLAGS)
-
-     if(TAGLIB_LIBRARIES AND TAGLIB_CFLAGS)
-        set(TAGLIB_FOUND TRUE)
-     endif(TAGLIB_LIBRARIES AND TAGLIB_CFLAGS)
-     string(REGEX REPLACE " *-I" ";" TAGLIB_INCLUDES "${TAGLIB_CFLAGS}")
+    execute_process(
+      COMMAND "${PKG_CONFIG_EXECUTABLE}" --libs taglib
+      OUTPUT_VARIABLE TAGLIB_LIBRARIES
+      RESULT_VARIABLE _return_VALUE
+    )
+    execute_process(
+      COMMAND "${PKG_CONFIG_EXECUTABLE}" --cflags taglib
+      OUTPUT_VARIABLE TAGLIB_CFLAGS
+      RESULT_VARIABLE _return_VALUE
+    )
+    if(TAGLIB_LIBRARIES AND TAGLIB_CFLAGS)
+      set(TAGLIB_FOUND TRUE)
+    endif(TAGLIB_LIBRARIES AND TAGLIB_CFLAGS)
+    string(REGEX REPLACE " *-I" ";" TAGLIB_INCLUDES "${TAGLIB_CFLAGS}")
   endif(TAGLIB_VERSION VERSION_LESS "${TAGLIB_MIN_VERSION}") 
   mark_as_advanced(TAGLIB_CFLAGS TAGLIB_LIBRARIES TAGLIB_INCLUDES)
 
@@ -168,4 +175,3 @@ else(TAGLIB_FOUND)
     message(FATAL_ERROR "Could not find Taglib")
   endif(Taglib_FIND_REQUIRED)
 endif(TAGLIB_FOUND)
-

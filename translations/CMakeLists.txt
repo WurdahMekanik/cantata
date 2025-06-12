@@ -13,9 +13,11 @@ if (Qt6LinguistTools_FOUND)
         if (EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/${TRANS}.ts)
             set(CUR_TS_FILE ${CMAKE_CURRENT_SOURCE_DIR}/${TRANS}.ts)
             set(CUR_QM_FILE ${CMAKE_CURRENT_BINARY_DIR}/${TRANS}.qm)
-            add_custom_command(TARGET translations
+            add_custom_command(
+                TARGET translations POST_BUILD
                 COMMAND Qt6::lrelease ARGS ${CUR_TS_FILE} -qm ${CUR_QM_FILE}
-                DEPENDS ${CUR_TS_FILE})
+                # DEPENDS ${CUR_TS_FILE}
+            )
             if (WIN32)
                 install(FILES ${CUR_QM_FILE} DESTINATION ${CMAKE_INSTALL_PREFIX}/translations/)
             elseif (APPLE)
@@ -30,4 +32,3 @@ else ()
             "NOTE: lrelease not found. Translations will *not* be installed\n"
             "------\n")
 endif ()
-

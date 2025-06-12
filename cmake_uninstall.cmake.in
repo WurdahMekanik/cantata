@@ -4,9 +4,12 @@ endif(NOT EXISTS "@CMAKE_CURRENT_BINARY_DIR@/install_manifest.txt")
 
 function(rm_dir dir)
   if(EXISTS "${dir}" AND IS_DIRECTORY "${dir}")
-     list(LENGTH ${dir} RES_LEN)
-     if(RES_LEN EQUAL 0)
-       exec_program(rmdir ARGS "${dir}" OUTPUT_VARIABLE OUT)
+    list(LENGTH ${dir} RES_LEN)
+    if(RES_LEN EQUAL 0)
+      execute_process(
+        COMMAND "rmdir" "${dir}"
+        OUTPUT_VARIABLE PUT
+      )
      endif()
   endif (EXISTS "${dir}" AND IS_DIRECTORY "${dir}")
 endfunction()
@@ -36,4 +39,3 @@ string(REGEX REPLACE "\n" ";" dirs "${dirs}")
 foreach(dir ${dirs})
   rm_dir("${dir}")
 endforeach(dir)
-
