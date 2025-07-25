@@ -32,6 +32,8 @@
 #include <QMap>
 #include <QRegularExpression>
 
+using namespace Qt::Literals::StringLiterals;
+
 class NetworkJob;
 
 class UltimateLyricsProvider : public QObject {
@@ -84,19 +86,19 @@ private:
     void doUrlReplace(const QString &tag, const QString &value, QString &u) const;
 
     inline static bool debugEnabled = false;
-    inline static const QString constArtistArg = u"{Artist}"_qs;
-    inline static const QString constArtistLowerArg = u"{artist}"_qs;
-    inline static const QString constArtistLowerNoSpaceArg = u"{artist2}"_qs;
-    inline static const QString constArtistFirstCharArg = u"{a}"_qs;
-    inline static const QString constAlbumArg = u"{Album}"_qs;
-    inline static const QString constAlbumLowerArg = u"{album}"_qs;
-    inline static const QString constAlbumLowerNoSpaceArg = u"{album2}"_qs;
-    inline static const QString constTitleLowerArg = u"{title}"_qs;
-    inline static const QString constTitleArg = u"{Title}"_qs;
-    inline static const QString constTitleCaseArg = u"{Title2}"_qs;
-    inline static const QString constYearArg = u"{year}"_qs;
-    inline static const QString constTrackNoArg = u"{track}"_qs;
-    inline static const QString constThe = u"The "_qs;
+    inline static const QString constArtistArg = u"{Artist}"_s;
+    inline static const QString constArtistLowerArg = u"{artist}"_s;
+    inline static const QString constArtistLowerNoSpaceArg = u"{artist2}"_s;
+    inline static const QString constArtistFirstCharArg = u"{a}"_s;
+    inline static const QString constAlbumArg = u"{Album}"_s;
+    inline static const QString constAlbumLowerArg = u"{album}"_s;
+    inline static const QString constAlbumLowerNoSpaceArg = u"{album2}"_s;
+    inline static const QString constTitleLowerArg = u"{title}"_s;
+    inline static const QString constTitleArg = u"{Title}"_s;
+    inline static const QString constTitleCaseArg = u"{Title2}"_s;
+    inline static const QString constYearArg = u"{year}"_s;
+    inline static const QString constTrackNoArg = u"{track}"_s;
+    inline static const QString constThe = u"The "_s;
         // ಠ_ಠ
     inline static const QRegularExpression tag_regexp = QRegularExpression("<(\\w+).*>");
 
