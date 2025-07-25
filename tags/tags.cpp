@@ -574,7 +574,7 @@ static void readAPETags(TagLib::APE::Tag *tag, Song *song, ReplayGain *rg, QImag
         }
         if (map.contains("GENRE")) {
             TagLib::StringList genres=map["GENRE"].values();
-            for (auto genre : genres) {
+            for (const auto &genre : genres) {
                 song->addGenre(TStringToQString(genre));
             }
         }
@@ -1220,9 +1220,9 @@ static void readTags(const TagLib::FileRef fileref, Song *song, ReplayGain *rg, 
     }
 
     if (TagLib::MPEG::File *file = dynamic_cast< TagLib::MPEG::File * >(fileref.file())) {
-        if (file->ID3v2Tag() && !file->ID3v2Tag()->isEmpty()) {
+        if (file->hasID3v2Tag() && !file->ID3v2Tag()->isEmpty()) {
             readID3v2Tags(file->ID3v2Tag(), song, rg, img, lyrics, rating);
-        } else if (file->APETag()) {
+        } else if (file->hasAPETag()) {
             readAPETags(file->APETag(), song, rg, img, rating);
 //         } else if (file->ID3v1Tag()) {
 //             readID3v1Tags(fileref, song, rg);
@@ -1266,7 +1266,7 @@ static void readTags(const TagLib::FileRef fileref, Song *song, ReplayGain *rg, 
         }
     #endif
     } else if (TagLib::MPC::File *file = dynamic_cast< TagLib::MPC::File * >(fileref.file())) {
-        if (file->APETag()) {
+        if (file->hasAPETag()) {
             readAPETags(file->APETag(), song, rg, img, rating);
 //         } else if (file->ID3v1Tag()) {
 //             readID3v1Tags(fileref, song, rg);
@@ -1276,7 +1276,7 @@ static void readTags(const TagLib::FileRef fileref, Song *song, ReplayGain *rg, 
             readID3v2Tags(file->tag(), song, rg, img, lyrics, rating);
         }
     } else if (TagLib::RIFF::WAV::File *file = dynamic_cast< TagLib::RIFF::WAV::File * >(fileref.file())) {
-        if (file->tag()) {
+        if (file->hasID3v2Tag()) {
             readID3v2Tags(file->ID3v2Tag(), song, rg, img, lyrics, rating);
         }
     #ifdef TAGLIB_ASF_FOUND
@@ -1339,7 +1339,7 @@ static bool writeTags(const TagLib::FileRef fileref, const Song &from, const Son
         }
     }
     if (TagLib::MPEG::File *file = dynamic_cast< TagLib::MPEG::File * >(fileref.file())) {
-        if (file->ID3v2Tag() && !file->ID3v2Tag()->isEmpty()) {
+        if (file->hasID3v2Tag() && !file->ID3v2Tag()->isEmpty()) {
             changed=writeID3v2Tags(file->ID3v2Tag(), from, to, rg, img, rating) || changed;
         } else if (file->APETag()) {
             changed=writeAPETags(file->APETag(), from, to, rg, rating) || changed;
@@ -1394,7 +1394,7 @@ static bool writeTags(const TagLib::FileRef fileref, const Song &from, const Son
             changed=writeID3v2Tags(file->tag(), from, to, rg, img, rating) || changed;
         }
     } else if (TagLib::RIFF::WAV::File *file = dynamic_cast< TagLib::RIFF::WAV::File * >(fileref.file())) {
-        if (file->tag()) {
+        if (file->hasID3v2Tag()) {
             changed=writeID3v2Tags(file->ID3v2Tag(), from, to, rg, img, rating) || changed;
         }
     #ifdef TAGLIB_ASF_FOUND
