@@ -195,7 +195,7 @@ find_package(Qt6 ${QT_MIN_VERSION} COMPONENTS Widgets Xml Network Concurrent Svg
 set(CMAKE_AUTOMOC TRUE)
 set(CMAKE_AUTOUIC TRUE)
 set(CMAKE_AUTORCC TRUE)
-set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD 23)
 
 set(QTCORELIBS ${Qt6Core_LIBRARIES})
 set(QTNETWORKLIBS ${Qt6Network_LIBRARIES})
@@ -217,7 +217,8 @@ if (APPLE OR WIN32 OR HAIKU)
         OUTPUT_VARIABLE QT_TRANSLATIONS_DIR
     )
 else ()
-    find_package(Qt6DBus REQUIRED)
+    # find_package(Qt6DBus REQUIRED)
+    find_package(Qt6 REQUIRED COMPONENTS DBus)
     set(QT_QTDBUS_FOUND 1) # required for config.h !!!
     set(QTLIBS ${QTLIBS} ${Qt6DBus_LIBRARIES})
     set(QTINCLUDES ${QTINCLUDES} ${Qt6DBus_INCLUDE_DIRS})
