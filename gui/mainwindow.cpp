@@ -118,7 +118,6 @@
 #if defined(Q_OS_WIN) && QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
 #include "windows/thumbnailtoolbar.h"
 #endif
-#include "mediakeys.h"
 #include <QActionGroup>
 #include <QDialogButtonBox>
 #include <QFileDialog>
@@ -946,7 +945,6 @@ MainWindow::MainWindow(QWidget* parent)
 	if (Settings::self()->firstRun() && MPDConnection::self()->isConnected()) {
 		mpdConnectionStateChanged(true);
 	}
-	MediaKeys::self()->start();
 #ifdef Q_OS_MAC
 	dockMenu = new DockMenu(this);
 #endif
@@ -1031,7 +1029,6 @@ MainWindow::~MainWindow()
 	Covers::self()->cleanCdda();
 #endif
 #endif
-	MediaKeys::self()->stop();
 #ifdef TagLib_FOUND
 	Tags::stop();
 #endif

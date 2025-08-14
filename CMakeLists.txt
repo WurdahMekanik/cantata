@@ -399,7 +399,6 @@ target_sources(
         gui/currentcover.cpp
         gui/mpdbrowsepage.cpp
         gui/localfolderpage.cpp
-        gui/multimediakeysinterface.cpp
         gui/apikeys.cpp
         gui/apikeyssettings.cpp
         devices/deviceoptions.cpp
@@ -520,7 +519,6 @@ target_sources(
         db/onlinedb.cpp
         http/httpserver.cpp
         gui/shortcutssettingspage.cpp
-        gui/mediakeys.cpp
 )
 
 if(ENABLE_CATEGORIZED_VIEW)
@@ -570,14 +568,8 @@ if("DBus" IN_LIST QT_COMPONENTS)
     target_sources(
         cantata
         PRIVATE
-            dbus/gnomemediakeys.cpp
             dbus/mpris.cpp
             dbus/powermanagement.cpp
-    )
-    set_source_files_properties(
-        dbus/org.gnome.SettingsDaemon.xml
-        dbus/org.gnome.SettingsDaemon.MediaKeys.xml
-        PROPERTIES NO_NAMESPACE TRUE
     )
 
     configure_file(
@@ -741,9 +733,6 @@ else()
 endif()
 
 if(WIN32)
-    #add_definitions(-DQXT_STATIC)
-    #add_subdirectory(3rdparty/qxt)
-    #target_sources(cantata PRIVATE gui/qxtmediakeys.cpp)
     set_target_properties(cantata PROPERTIES WIN32_EXECUTABLE TRUE)
     # Install to root of prefix.
     install(TARGETS cantata RUNTIME DESTINATION ".")
@@ -793,10 +782,6 @@ if(WIN32 OR APPLE OR HAIKU)
 else()
     set(XDG_APPS_INSTALL_DIR "${CMAKE_INSTALL_DATADIR}/applications")
 endif()
-
-if(WIN32)
-    #target_link_libraries(cantata qxt)
-endif(WIN32)
 
 add_subdirectory(translations)
 add_subdirectory(support)

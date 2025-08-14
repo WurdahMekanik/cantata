@@ -22,7 +22,6 @@
  */
 
 #include "shortcutssettingspage.h"
-#include "mediakeys.h"
 #include "settings.h"
 #include "support/actioncollection.h"
 #include "support/buddylabel.h"

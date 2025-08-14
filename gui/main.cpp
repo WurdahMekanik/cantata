@@ -58,7 +58,6 @@
 #ifdef ENABLE_SCROBBLING
 #include "scrobbling/scrobbler.h"
 #endif
-#include "gui/mediakeys.h"
 #ifdef ENABLE_HTTP_STREAM_PLAYBACK
 #include "mpd-interface/httpstream.h"
 #endif
@@ -236,9 +235,6 @@ static void installDebugMessageHandler(const QString& cmdLine)
 #endif
 		if (all || QLatin1String("sql") == area) {
 			LibraryDb::enableDebug();
-		}
-		if (all || QLatin1String("media-keys") == area) {
-			MediaKeys::enableDebug();
 		}
 		if (all || QLatin1String("custom-actions") == area) {
 			CustomActions::enableDebug();
