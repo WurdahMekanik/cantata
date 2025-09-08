@@ -25,6 +25,10 @@
 #include <QLineEdit>
 #include <QPainter>
 
+static QString variousText;
+
+QString TagSpinBox::variousStr() { return variousText; }
+
 TagSpinBox::TagSpinBox(QWidget* parent)
     : EmptySpinBox(parent)
     , isVarious(false)

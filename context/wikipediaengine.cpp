@@ -196,7 +196,6 @@ static QString wikiToHtml(QString answer, bool introOnly, const QUrl& url)
     static QRegularExpression refsSectionRegexp("\n==\\s*References\\s*==");
     static QRegularExpression extLinksSectionRegexp("\n==\\s*External links\\s*==");
 
-    QString u=fixWikiLink(url);
     int start = answer.indexOf('>', answer.indexOf("<text"))+1;
     int end = answer.lastIndexOf(reflistRegexp);
     if (end < start) {

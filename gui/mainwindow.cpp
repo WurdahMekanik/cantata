@@ -46,8 +46,6 @@
 #include "folderpage.h"
 #include "librarypage.h"
 #include "models/mpdlibrarymodel.h"
-#include "models/musiclibraryitemalbum.h"
-#include "models/musiclibraryitemartist.h"
 #include "searchpage.h"
 #include "settings.h"
 #include "streams/streamdialog.h"
@@ -57,11 +55,9 @@
 #ifdef ENABLE_DEVICES_SUPPORT
 #include "devices/actiondialog.h"
 #include "devices/devicespage.h"
-#include "devices/filejob.h"
 #include "devices/syncdialog.h"
 #include "models/devicesmodel.h"
 #if defined CDDB_FOUND || defined MusicBrainz5_FOUND
-#include "devices/audiocddevice.h"
 #endif
 #endif
 #include "http/httpserver.h"
@@ -128,7 +124,6 @@
 #include <QSpacerItem>
 #include <QStringList>
 #include <algorithm>
-#include <cstdlib>
 
 static Qt::Key nextKey(Qt::Key& key)
 {

@@ -28,7 +28,10 @@
 #ifndef SCROBBLER_H
 #define SCROBBLER_H
 
-
+#include "mpd-interface/mpdstatus.h"
+#include <QMap>
+#include <QObject>
+#include <QQueue>
 #include <QString>
 #include <QStringList>
 #include <QUrl>
@@ -38,7 +41,6 @@ class QTimer;
 class QNetworkReply;
 class PausableTimer;
 struct Song;
-struct MPDStatusValues;
 
 class Scrobbler : public QObject {
 	Q_OBJECT

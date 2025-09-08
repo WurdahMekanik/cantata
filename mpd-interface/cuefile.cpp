@@ -244,6 +244,8 @@ bool CueFile::parse(const QString& fileName, const QString& dir, QList<Song>& so
 	DBUG << fileName;
 
     // CUE file stream
+    QScopedPointer<QTextStream> textStream;
+    QString decoded;
     QFile f(dir + fileName);
     if (f.open(QIODevice::ReadOnly)) {
         // First attempt to use QTextDecoder to decode cue file contents into a QString
