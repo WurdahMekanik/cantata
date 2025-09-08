@@ -30,7 +30,7 @@
 #include "mpd-interface/song.h"
 #ifdef ENABLE_DEVICES_SUPPORT
 #include "deviceoptions.h"
-#include "solid-lite/device.h"
+#include <Solid/Device>
 #endif
 
 class QWidget;

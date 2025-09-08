@@ -27,7 +27,7 @@
 #include "device.h"
 #include "gui/covers.h"
 #include "http/httpserver.h"
-#include "solid-lite/opticaldrive.h"
+#include <Solid/OpticalDrive>
 #include <QImage>
 
 class CddbInterface;

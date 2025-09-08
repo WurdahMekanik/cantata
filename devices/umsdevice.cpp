@@ -25,9 +25,9 @@
 #include "actiondialog.h"
 #include "devicepropertiesdialog.h"
 #include "devicepropertieswidget.h"
-#include "solid-lite/storagedrive.h"
 #include "support/icon.h"
 #include "support/utils.h"
+#include <Solid/StorageDrive>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>

@@ -25,7 +25,7 @@
 #define UMSDEVICE_H
 
 #include "fsdevice.h"
-#include "solid-lite/storageaccess.h"
+#include <Solid/StorageAccess>
 
 class UmsDevice : public FsDevice {
 	Q_OBJECT

@@ -35,9 +35,9 @@
 #include "models/musiclibraryitemsong.h"
 #include "models/playqueuemodel.h"
 #include "mpd-interface/mpdconnection.h"
-#include "solid-lite/block.h"
 #include "support/utils.h"
 #include "widgets/icons.h"
+#include <Solid/Block>
 #include <QDir>
 #include <QUrl>
 #include <QUrlQuery>

@@ -29,6 +29,7 @@
 #include "gui/settings.h"
 #include "mpd-interface/song.h"
 #include "network/networkaccessmanager.h"
+#include "onlineview.h"
 #include "songview.h"
 #include "support/utils.h"
 #include "widgets/playqueueview.h"

@@ -25,6 +25,7 @@
 #include "actiondialog.h"
 #include "devicepropertiesdialog.h"
 #include "devicepropertieswidget.h"
+#include "devices/synccollectionwidget.h"
 #include "models/devicesmodel.h"
 #include "models/mpdlibrarymodel.h"
 #include "mpd-interface/mpdconnection.h"

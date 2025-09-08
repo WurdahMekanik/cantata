@@ -27,7 +27,7 @@
 #include "config.h"
 #include "fsdevice.h"
 #include "mpd-interface/song.h"
-#include "solid-lite/portablemediaplayer.h"
+#include <Solid/PortableMediaPlayer>
 #include <libmtp.h>
 
 class MusicLibraryItemRoot;

@@ -278,6 +278,12 @@ else(TagLib_FOUND)
     set(ENABLE_DEVICES_SUPPORT OFF)
 endif()
 
+if(ENABLE_DEVICES_SUPPORT)
+    # TODO: https://github.com/search?q=repo%3AKDE%2Fplasma-remotecontrollers+solid&type=code
+    find_package(KF6Solid NO_MODULE)
+    macro_log_feature(KF6Solid_FOUND "libKF6Solid" "KDE Solid Support." "http://kde.org")
+endif()
+
 set(QT_COMPONENTS
     Widgets
     Xml
@@ -596,6 +602,7 @@ endif()
 
 target_sources(cantata PRIVATE cantata.qrc cantata_media.qrc)
 
+
 if(TagLib_FOUND)
     target_sources(
         cantata
@@ -610,7 +617,8 @@ if(TagLib_FOUND)
     # Cantata still links to taglib, even if external tag reader/writer is used, because JamendoService uses taglib for ID3 genres.
     target_link_libraries(cantata PRIVATE TagLib::TagLib)
     if(ENABLE_DEVICES_SUPPORT)
-        target_link_libraries(cantata PRIVATE solidlite)
+        target_include_directories(cantata PRIVATE ${KF6Solid_INCLUDE_DIR})
+        target_link_libraries(cantata PRIVATE KF6::Solid)
     endif()
 
     if(FFMPEG_FOUND OR MPG123_FOUND)
@@ -628,7 +636,6 @@ if(TagLib_FOUND)
     add_subdirectory(tags)
 
     if(ENABLE_DEVICES_SUPPORT)
-        add_subdirectory(3rdparty/solid-lite)
         if(MTP_FOUND)
             target_sources(cantata PRIVATE devices/mtpdevice.cpp)
             target_link_libraries(cantata PRIVATE MTP::MTP)
