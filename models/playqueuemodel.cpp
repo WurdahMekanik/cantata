@@ -442,10 +442,9 @@ PlayQueueModel::PlayQueueModel(QObject* parent)
 
     removeDuplicatesAction = new Action(tr("Remove Duplicates"), this);
     removeDuplicatesAction->setEnabled(false);
-    QColor col = Utils::monoIconColor();
-    undoAction = ActionCollection::get()->createAction("playqueue-undo", tr("Undo"), MonoIcon::icon(FontAwesome::undo, col));
+    undoAction = ActionCollection::get()->createAction("playqueue-undo", tr("Undo"), Icon::fa(fa::fa_solid, fa::fa_undo));
     undoAction->setShortcut(Qt::ControlModifier | Qt::Key_Z);
-    redoAction = ActionCollection::get()->createAction("playqueue-redo", tr("Redo"), MonoIcon::icon(FontAwesome::repeat, col));
+    redoAction = ActionCollection::get()->createAction("playqueue-redo", tr("Redo"), Icon::fa(fa::fa_solid, fa::fa_redo));
     redoAction->setShortcut(Qt::ControlModifier | Qt::ShiftModifier | Qt::Key_Z);
     connect(undoAction, SIGNAL(triggered()), this, SLOT(undo()));
     connect(redoAction, SIGNAL(triggered()), this, SLOT(redo()));

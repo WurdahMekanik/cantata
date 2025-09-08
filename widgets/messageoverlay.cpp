@@ -22,6 +22,7 @@
  */
 
 #include "messageoverlay.h"
+#include "support/icon.h"
 #include "support/utils.h"
 #include "toolbutton.h"
 #include <QApplication>
@@ -45,7 +46,7 @@ MessageOverlay::MessageOverlay(QObject* p)
 	setMinimumHeight(spacing * 2);
 	setMaximumHeight(spacing * 2);
 	cancelButton = new ToolButton(this);
-	Icon::init(cancelButton);
+    Icon::init(cancelButton);
 	cancelButton->setToolTip(tr("Cancel"));
 	QVariantMap redOpt;
 	redOpt.insert("color", Icon::constRed);

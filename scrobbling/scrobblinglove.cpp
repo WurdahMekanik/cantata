@@ -25,14 +25,15 @@
 #include "scrobblinglove.h"
 #include "scrobbler.h"
 #include "support/utils.h"
+#include "support/icon.h"
 
 static int toggle_love;
 
 ScrobblingLove::ScrobblingLove(QWidget* p)
     : ToolButton(p)
 {
-    love = MonoIcon::icon(FontAwesome::hearto, Utils::monoIconColor());
-    loved = MonoIcon::icon(FontAwesome::heart, Utils::monoIconColor());
+    love = Icon::fa(fa::fa_solid, fa::fa_heart_circle_xmark);
+    loved = Icon::fa(fa::fa_solid, fa::fa_heart_circle_check);
     setIcon(love);
     connect(Scrobbler::self(), SIGNAL(loveEnabled(bool)), SLOT(setVisible(bool)));
     connect(Scrobbler::self(), SIGNAL(songChanged(bool)), SLOT(songChanged(bool)));
@@ -61,7 +62,7 @@ void ScrobblingLove::songChanged(bool valid)
 {
     setEnabled(valid);
 	toggle_love = 0;
-    love = MonoIcon::icon(FontAwesome::hearto, Utils::monoIconColor());
+    love = Icon::fa(fa::fa_solid, fa::fa_heart_circle_xmark);
     setIcon(love);
     setToolTip(tr("%1: Love   Current Track").arg(Scrobbler::self()->activeScrobbler()));
     Scrobbler::self()->loveSent = false;
@@ -80,7 +81,7 @@ void ScrobblingLove::scrobblerChanged()
 void ScrobblingLove::setloveicon()
 {
 	toggle_love=1;
-    loved = MonoIcon::icon(FontAwesome::heart, Utils::monoIconColor());
+    loved = Icon::fa(fa::fa_solid, fa::fa_heart_circle_check);
     setIcon(loved);
     setToolTip(tr("%1: Unlove Current Track").arg(Scrobbler::self()->activeScrobbler()));
     Scrobbler::self()->loveSent=true;
@@ -89,7 +90,7 @@ void ScrobblingLove::setloveicon()
 
 void ScrobblingLove::setunloveicon()
 {
-    love = MonoIcon::icon(FontAwesome::hearto, Utils::monoIconColor());
+    love = Icon::fa(fa::fa_solid, fa::fa_heart_circle_xmark);
     setIcon(love);
     setToolTip(tr("%1: Love   Current Track").arg(Scrobbler::self()->activeScrobbler()));
     Scrobbler::self()->loveSent=false;

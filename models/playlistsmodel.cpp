@@ -481,7 +481,7 @@ QVariant PlaylistsModel::data(const QModelIndex& index, int role) const
                    (s->time > 0 ? Utils::formatTime(s->time) : QString());
         case Cantata::Role_TextColor:
             if (s->isInvalid()) {
-                return MonoIcon::constRed;
+                return QColorConstants::Red;
             }
             break;
         default:

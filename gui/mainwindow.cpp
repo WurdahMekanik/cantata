@@ -307,16 +307,15 @@ MainWindow::MainWindow(QWidget* parent)
     cropPlayQueueAction = ActionCollection::get()->createAction("cropplaylist", tr("Crop Others"));
     addStreamToPlayQueueAction = ActionCollection::get()->createAction("addstreamtoplayqueue", tr("Add Stream URL"));
     addLocalFilesToPlayQueueAction = ActionCollection::get()->createAction("addlocalfiles", tr("Add Local Files"));
-    QIcon clearIcon = MonoIcon::icon(FontAwesome::times, MonoIcon::constRed, MonoIcon::constRed);
-    clearPlayQueueAction = ActionCollection::get()->createAction("clearplaylist", tr("Clear"), clearIcon);
+    clearPlayQueueAction = ActionCollection::get()->createAction("clearplaylist", tr("Clear"), Icons::self()->clearIcon);
     clearPlayQueueAction->setShortcut(Qt::ControlModifier | Qt::Key_K);
     centerPlayQueueAction = ActionCollection::get()->createAction("centerplaylist", tr("Center On Current Track"), Icons::self()->centrePlayQueueOnTrackIcon);
-    expandInterfaceAction = ActionCollection::get()->createAction("expandinterface", tr("Expanded Interface"), MonoIcon::icon(FontAwesome::expand, iconCol));
+    expandInterfaceAction = ActionCollection::get()->createAction("expandinterface", tr("Expanded Interface"), Icon::fa(fa::fa_solid, fa::fa_expand));
     expandInterfaceAction->setCheckable(true);
     songInfoAction = ActionCollection::get()->createAction("showsonginfo", tr("Show Current Song Information"), Icons::self()->infoIcon);
     songInfoAction->setShortcut(Qt::Key_F12);
     songInfoAction->setCheckable(true);
-    fullScreenAction = ActionCollection::get()->createAction("fullScreen", tr("Full Screen"), MonoIcon::icon(FontAwesome::arrowsalt, iconCol));
+    fullScreenAction = ActionCollection::get()->createAction("fullScreen", tr("Full Screen"), Icon::fa(fa::fa_solid, fa::fa_arrows_alt));
 #ifndef Q_OS_MAC
     fullScreenAction->setShortcut(Qt::Key_F11);
 #endif
