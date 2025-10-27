@@ -31,10 +31,10 @@ ShortcutsFilter::ShortcutsFilter(QObject* parent) : QSortFilterProxyModel(parent
 	setDynamicSortFilter(true);
 }
 
-void ShortcutsFilter::setFilterString(const QString& filterString)
-{
-	_filterString = filterString;
-	invalidateFilter();
+void ShortcutsFilter::setFilterString(const QString &filterString) {
+  beginFilterChange();
+  _filterString = filterString;
+  endFilterChange();
 }
 
 bool ShortcutsFilter::filterAcceptsRow(int source_row, const QModelIndex& source_parent) const
