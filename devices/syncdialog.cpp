@@ -211,7 +211,7 @@ void SyncDialog::configure()
 {
 	if (libWidget == sender()) {
 		DevicePropertiesDialog* dlg = new DevicePropertiesDialog(this);
-		connect(dlg, SIGNAL(updatedSettings(const QString&, const DeviceOptions&)), SLOT(saveProperties(const QString&, const DeviceOptions&)));
+		connect(dlg, &DevicePropertiesDialog::updatedSettings, this, &SyncDialog::saveProperties);
 		dlg->setCaption(tr("Local Music Library Properties"));
 		dlg->show(MPDConnection::self()->getDetails().dir, libOptions, DevicePropertiesWidget::Prop_Basic | DevicePropertiesWidget::Prop_FileName);
 	}
@@ -238,10 +238,7 @@ void SyncDialog::slotButtonClicked(int button)
 		if (dev) {
 			setVisible(false);
 			ActionDialog* dlg = new ActionDialog(parentWidget());
-			QList<Song> songs = libWidget->checkedSongs();
-			QString devId;
-			devId = dev->id();
-			dlg->sync(devId, libWidget->checkedSongs(), devWidget->checkedSongs());
+			dlg->sync(dev->id(), libWidget->checkedSongs(), devWidget->checkedSongs());
 			Dialog::slotButtonClicked(button);
 		}
 		break;

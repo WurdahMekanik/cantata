@@ -21,6 +21,7 @@
  * Boston, MA 02110-1301, USA.
  */
 
+#include "config.h"
 #include "ratingwidget.h"
 #include "mpd-interface/song.h"
 #include "support/icon.h"

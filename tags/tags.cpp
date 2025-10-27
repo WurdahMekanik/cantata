@@ -322,7 +322,7 @@ static void readID3v2Tags(TagLib::ID3v2::Tag* tag, Song* song, ReplayGain* rg, Q
                 TagLib::ID3v2::TextIdentificationFrame* textIDFrame = static_cast<TagLib::ID3v2::TextIdentificationFrame*>(frame);
                 TagLib::StringList fields = textIDFrame->fieldList();
 
-                for (TagLib::String field : fields) {
+                for (const TagLib::String &field : fields) {
                     if (field.isEmpty()) {
                         continue;
                     }
@@ -758,7 +758,7 @@ static void readVorbisCommentTags(TagLib::Ogg::XiphComment* tag, Song* song, Rep
         if (tag->contains("GENRE")) {
             const TagLib::StringList &genres = tag->fieldListMap()["GENRE"];
             if (!genres.isEmpty()) {
-                for (auto genre : genres) {
+                for (const auto &genre : genres) {
                     song->addGenre(TStringToQString(genre));
                 }
             }
@@ -977,9 +977,7 @@ static void readMP4Tags(TagLib::MP4::Tag* tag, Song* song, ReplayGain* rg, QImag
         }
         if (tag->contains("\251gen")) {
             TagLib::StringList genres = tag->item("\251gen").toStringList();
-            TagLib::StringList::ConstIterator it = genres.begin();
-            TagLib::StringList::ConstIterator end = genres.end();
-            for (auto genre : genres) {
+            for (const auto& genre : genres) {
                 song->addGenre(TStringToQString(genre));
             }
         }
@@ -1121,7 +1119,7 @@ static void readASFTags(TagLib::ASF::Tag* tag, Song* song, int* rating)
         }
         if (map.contains("WM/Genre") && !map["WM/Genre"].isEmpty()) {
             const TagLib::ASF::AttributeList& genres = map["WM/Genre"];
-            for (auto genre : genres) {
+            for (const auto& genre : genres) {
                 song->addGenre(TStringToQString(genre.toString()));
             }
         }
@@ -1594,8 +1592,8 @@ QMap<QString, QString> readAll(const QString& fileName)
 	}
 
     TagLib::PropertyMap properties = fileref.file()->properties();
-    for (auto property : properties) {
-        allTags.insert(TStringToQString(property.first.upper()), TStringToQString(property.second.toString(", ")));
+    for (const auto& prop : properties) {
+        allTags.insert(TStringToQString(prop.first.upper()), TStringToQString(prop.second.toString(", ")));
     }
 
 	if (fileref.audioProperties()) {

@@ -28,7 +28,6 @@
 #ifndef SONG_H
 #define SONG_H
 
-#include "config.h"
 #include "cuefile.h"
 #include "support/utils.h"
 #include <QHash>

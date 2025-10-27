@@ -21,6 +21,7 @@
  * Boston, MA 02110-1301, USA.
  */
 
+#include "config.h"
 #include "onlineservice.h"
 #include "mpd-interface/song.h"
 #include <QJsonDocument>

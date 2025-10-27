@@ -485,10 +485,9 @@ void DevicesPage::deleteSongs()
 void DevicesPage::addRemoteDevice()
 {
 #ifdef ENABLE_REMOTE_DEVICES
-	RemoteDevicePropertiesDialog* dlg = new RemoteDevicePropertiesDialog(this);
-	dlg->show(DeviceOptions(QLatin1String("cover.jpg")), RemoteFsDevice::Details(), DevicePropertiesWidget::Prop_All - DevicePropertiesWidget::Prop_Folder, true);
-	connect(dlg, SIGNAL(updatedSettings(const DeviceOptions&, RemoteFsDevice::Details)),
-	        DevicesModel::self(), SLOT(addRemoteDevice(const DeviceOptions&, RemoteFsDevice::Details)));
+    RemoteDevicePropertiesDialog* dlg = new RemoteDevicePropertiesDialog(this);
+    dlg->show(DeviceOptions(QLatin1String("cover.jpg")), RemoteFsDevice::Details(), DevicePropertiesWidget::Prop_All - DevicePropertiesWidget::Prop_Folder, true);
+    connect(dlg, &RemoteDevicePropertiesDialog::updatedSettings, DevicesModel::self(), &DevicesModel::addRemoteDevice);
 #endif
 }
 

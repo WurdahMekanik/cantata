@@ -400,6 +400,7 @@ int main(int argc, char* argv[])
 		QFile file(s.fileName());
 		if (!file.open(QIODevice::WriteOnly)) {
 			qWarning() << "Failed to open settings file: " << s.fileName();
+            return 1;
 		}
 	}
 

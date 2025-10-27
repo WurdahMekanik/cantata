@@ -25,12 +25,10 @@
  */
 
 #include "playlistsmodel.h"
-#include "config.h"
 #include "gui/covers.h"
 #include "gui/settings.h"
 #include "mpd-interface/mpdconnection.h"
 #include "mpd-interface/mpdparseutils.h"
-#include "mpd-interface/mpdstats.h"
 #include "playlistsproxymodel.h"
 #include "playqueuemodel.h"
 #include "roles.h"
@@ -374,7 +372,7 @@ QVariant PlaylistsModel::data(const QModelIndex& index, int role) const
         case Cantata::Role_SongWithRating:
         case Cantata::Role_Song: {
             QVariant var;
-            var.setValue<SongItem&>(*s);
+            var.setValue<Song&>(*s);
             return var;
         }
         case Cantata::Role_AlbumDuration: {

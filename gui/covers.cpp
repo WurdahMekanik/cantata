@@ -607,8 +607,8 @@ CoverDownloader::CoverDownloader()
 	thread = new Thread(metaObject()->className());
 	moveToThread(thread);
 	thread->start();
-	connect(this, SIGNAL(mpdCover(Song)), MPDConnection::self(), SLOT(getCover(Song)));
-	connect(MPDConnection::self(), SIGNAL(albumArt(Song, QByteArray)), this, SLOT(mpdAlbumArt(Song, QByteArray)));
+    connect(this, &CoverDownloader::mpdCover, MPDConnection::self(), &MPDConnection::getCover);
+    connect(MPDConnection::self(), &MPDConnection::albumArt, this, &CoverDownloader::mpdAlbumArt);
 }
 
 void CoverDownloader::stop()
