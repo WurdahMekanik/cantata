@@ -75,14 +75,14 @@ public Q_SLOTS:
 	void showInfoContextMenu(const QPoint& pos);
 
 private Q_SLOTS:
-	void toggleScroll();
-	void songPosition();
-	void scroll();
-	void curentViewChanged();
-	void refreshInfo();
-	void infoSearchResponse(const QString& resp, const QString& lang);
-	void abortInfoSearch();
-	void showMoreInfo(const QUrl& url);
+    void toggleScroll();
+    void songPosition();
+    void scroll();
+    void currentViewChanged();
+    void refreshInfo();
+    void infoSearchResponse(const QString &resp, const QString &lang);
+    void abortInfoSearch();
+    void showMoreInfo(const QUrl &url);
 
 private:
 	void loadLyrics();

@@ -68,7 +68,7 @@ private:
 private:
 	enum State {
 		State_ComposerSupported = 0x01,
-		State_CommmentSupported = 0x02,
+		State_CommentSupported = 0x02,
 		State_PerformerSupported = 0x04,
 		State_ModifiedSupported = 0x08,
 		State_OrigDateSupported = 0x10

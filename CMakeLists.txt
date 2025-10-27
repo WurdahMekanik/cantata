@@ -149,16 +149,8 @@ if(WIN32 OR APPLE OR HAIKU)
     option(ENABLE_DEVICES_SUPPORT "Enable suport for external devices" OFF)
 else()
     option(ENABLE_DEVICES_SUPPORT "Enable suport for external devices" ON)
-    option(
-        ENABLE_REMOTE_DEVICES
-        "Enable support for remote (sshfs, samba) devices"
-        ON
-    )
-    option(
-        ENABLE_SIMPLE_MPD_SUPPORT
-        "Enable support for simple (Cantata controlled) MPD"
-        ON
-    )
+    option(ENABLE_REMOTE_DEVICES "Enable support for remote (sshfs, samba) devices" ON)
+    option(ENABLE_SIMPLE_MPD_SUPPORT "Enable support for simple (Cantata controlled) MPD" ON)
     if(${CMAKE_SYSTEM_NAME} STREQUAL "Linux")
         option(ENABLE_UDISKS2 "Build UDisks2 backend, and NOT UDisks" ON)
     else()

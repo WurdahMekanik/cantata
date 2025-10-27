@@ -74,7 +74,7 @@ public:
 
 	static MPDStatus* self();
 
-	// NOTE: There are no read/write locks aroud these values as they are read/written only fro the GUI thread...
+	// NOTE: There are no read/write locks around these values as they are read/written only fro the GUI thread...
 	qint8 volume() const { return values.volume; }
 	bool consume() const { return values.consume; }
 	bool repeat() const { return values.repeat; }

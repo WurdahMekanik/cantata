@@ -120,16 +120,16 @@ SongView::SongView(QWidget* p)
 		connect(t, SIGNAL(anchorClicked(QUrl)), SLOT(showMoreInfo(QUrl)));
 	}
 
-	text->setContextMenuPolicy(Qt::CustomContextMenu);
-	connect(text, SIGNAL(customContextMenuRequested(QPoint)), this, SLOT(showContextMenu(QPoint)));
-	texts.at(Page_Information)->setContextMenuPolicy(Qt::CustomContextMenu);
-	connect(texts.at(Page_Information), SIGNAL(customContextMenuRequested(QPoint)), this, SLOT(showInfoContextMenu(QPoint)));
-	connect(this, SIGNAL(viewChanged()), this, SLOT(curentViewChanged()));
-	setMode(Mode_Blank);
-	setStandardHeader(tr("Track"));
-	clear();
-	toggleScroll();
-	setCurrentView(Settings::self()->contextTrackView());
+    text->setContextMenuPolicy(Qt::CustomContextMenu);
+    connect(text, SIGNAL(customContextMenuRequested(QPoint)), this, SLOT(showContextMenu(QPoint)));
+    texts.at(Page_Information)->setContextMenuPolicy(Qt::CustomContextMenu);
+    connect(texts.at(Page_Information), SIGNAL(customContextMenuRequested(QPoint)), this, SLOT(showInfoContextMenu(QPoint)));
+    connect(this, SIGNAL(viewChanged()), this, SLOT(currentViewChanged()));
+    setMode(Mode_Blank);
+    setStandardHeader(tr("Track"));
+    clear();
+    toggleScroll();
+    setCurrentView(Settings::self()->contextTrackView());
 }
 
 SongView::~SongView()
@@ -327,7 +327,7 @@ void SongView::scroll()
 	}
 }
 
-void SongView::curentViewChanged()
+void SongView::currentViewChanged()
 {
 	if (!isVisible()) {
 		return;
@@ -781,12 +781,12 @@ void SongView::update(const Song& s, bool force)
 	metadataNeedsUpdating = force || song.isDifferent(currentSong);
 	currentSong = song;
 
-	if (!song.title.isEmpty()) {
-		setHeader(song.title);
-	}
-	if (metadataNeedsUpdating || infoNeedsUpdating || lyricsNeedsUpdating) {
-		curentViewChanged();
-	}
+    if (!song.title.isEmpty()) {
+        setHeader(song.title);
+    }
+    if (metadataNeedsUpdating || infoNeedsUpdating || lyricsNeedsUpdating) {
+        currentViewChanged();
+    }
 }
 
 void SongView::downloadFinished()

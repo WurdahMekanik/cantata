@@ -59,8 +59,8 @@ WikipediaLoader::~WikipediaLoader()
 
 void WikipediaLoader::load(const QByteArray& data)
 {
-	QStringList preferred = WikipediaEngine::getPreferedLangs();
-	QXmlStreamReader xml(data);
+    QStringList preferred=WikipediaEngine::getPreferredLangs();
+    QXmlStreamReader xml(data);
 
 	while (!xml.atEnd() && !xml.hasError()) {
 		xml.readNext();
@@ -137,7 +137,7 @@ void WikipediaSettings::save()
 		pref.append("en:en");
 	}
 	Settings::self()->saveWikipediaLangs(pref);
-	WikipediaEngine::setPreferedLangs(pref);
+	WikipediaEngine::setPreferredLangs(pref);
 }
 
 void WikipediaSettings::cancel()

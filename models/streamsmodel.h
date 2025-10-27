@@ -88,7 +88,7 @@ public:
 		QList<Item*> loadXml(const QString& fileName);
 		virtual QList<Item*> loadXml(QIODevice* dev);
 		virtual void addHeaders(QNetworkRequest&) {}
-		virtual NetworkJob* fetchSecondardyUrl() { return nullptr; }
+		virtual NetworkJob* fetchSecondaryUrl() { return nullptr; }
 
 		State state;
 		bool isAll : 1;
@@ -124,7 +124,7 @@ public:
 		                      const QString& cn = QString(), const QString& bn = QString())
 			: CategoryItem(u, n, p, i, cn, bn) {}
 		void addHeaders(QNetworkRequest& req) override;
-		NetworkJob* fetchSecondardyUrl() override;
+		NetworkJob* fetchSecondaryUrl() override;
 		QString fullUrl() const override { return ApiKeys::self()->addKey(url, ApiKeys::ShoutCast); }
 	};
 

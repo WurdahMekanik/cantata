@@ -88,8 +88,8 @@ private Q_SLOTS:
 	void openLink(const QUrl& url);
 
 private:
+	virtual void parseResponse(QIODevice* dev) = 0;
 	void updateText();
-	virtual void parseResonse(QIODevice* dev) = 0;
 
 protected:
 	QString pageName;
@@ -111,7 +111,7 @@ public:
 	void showEvent(QShowEvent* e) override;
 
 private:
-	void parseResonse(QIODevice* dev) override;
+	void parseResponse(QIODevice* dev) override;
 
 private Q_SLOTS:
 	virtual void doSearch();
@@ -138,7 +138,7 @@ private Q_SLOTS:
 	void reload();
 
 private:
-	void parseResonse(QIODevice* dev) override;
+	void parseResponse(QIODevice* dev) override;
 
 private:
 	bool loaded;
@@ -154,7 +154,7 @@ public:
 	void showEvent(QShowEvent* e) override;
 
 private:
-	void parseResonse(QIODevice* dev) override;
+	void parseResponse(QIODevice* dev) override;
 	void parse(QIODevice* dev);
 
 private Q_SLOTS:
