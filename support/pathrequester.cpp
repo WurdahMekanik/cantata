@@ -22,8 +22,7 @@
  */
 
 #include "pathrequester.h"
-#include "QtAwesome.h"
-#include "icon.h"
+#include "widgets/icons.h"
 #include "utils.h"
 #include <QFileDialog>
 #include <QHBoxLayout>

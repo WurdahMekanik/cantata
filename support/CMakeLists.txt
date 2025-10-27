@@ -26,7 +26,7 @@ set(SUPPORT_SRCS
     pagewidget.cpp
     combobox.cpp
     configdialog.cpp
-        QtAwesome.cpp
+    QtAwesome.cpp
     QtAwesomeAnim.cpp
 )
 

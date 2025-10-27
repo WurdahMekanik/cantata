@@ -189,7 +189,7 @@ set(CMAKE_AUTOMOC TRUE)
 set(CMAKE_AUTOUIC TRUE)
 set(CMAKE_AUTORCC TRUE)
 
-add_executable(cantata)
+add_executable(cantata support/QtAwesomeFree.qrc)
 
 set_property(TARGET cantata PROPERTY CXX_STANDARD 17)
 set_property(TARGET cantata PROPERTY POSITION_INDEPENDENT_CODE ON)
