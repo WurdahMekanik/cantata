@@ -198,10 +198,7 @@ QList<QAction*> SinglePageWidget::createViewActions(QList<ItemView::Mode> modes)
 {
 	QList<QPair<QString, int>> vals;
 	for (ItemView::Mode m : modes) {
-#ifndef ENABLE_CATEGORIZED_VIEW
-		if (m != ItemView::Mode_Categorized)
-#endif
-			vals.append(MenuItem(viewTypeString(m), m));
+		vals.append(MenuItem(viewTypeString(m), m));
 	}
 	return createActions(vals, view->viewMode(), this, SLOT(viewModeSelected()));
 }
