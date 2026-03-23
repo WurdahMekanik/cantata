@@ -234,6 +234,18 @@ static bool songsSortAlAr(const Song& a, const Song& b)
 		return cmp < 0;
 	}
 
+    const quint8 ad = a.disc;
+    const quint8 bd = b.disc;
+    if (ad != bd) {
+        return ad < bd;
+    }
+
+    const quint8 at = a.track;
+    const quint8 bt = b.track;
+    if (at != bt) {
+        return at < bt;
+    }
+
 	const QString aa = a.hasArtistSort() ? a.artistSort() : a.albumArtist();
 	const QString ba = b.hasArtistSort() ? b.artistSort() : b.albumArtist();
 	cmp = Utils::compare(aa, ba);
@@ -930,24 +942,24 @@ QList<Song> LibraryDb::getTracks(const QString& artistId, const QString& albumId
 		}
 	}
 
-	switch (sort) {
-	case AS_AlArYr:
-		std::sort(songs.begin(), songs.end(), songsSortAlAr);
-		break;
-	case AS_ArAlYr:
-		std::sort(songs.begin(), songs.end(), songsSortArAl);
-		break;
-		//    case AS_Year:
-		//        std::sort(songs.begin(), songs.end(), songsSortYrAlAr);
-		//        break;
-		//    case AS_Modified:
-		//        std::sort(songs.begin(), songs.end(), songsSortModified);
-		//        break;
-	default:
-		std::sort(songs.begin(), songs.end(), songSort);
-		break;
-	}
-	return songs;
+    switch(sort) {
+    case AS_AlArYr:
+        std::stable_sort(songs.begin(), songs.end(), songsSortAlAr);
+        break;
+    case AS_ArAlYr:
+        std::stable_sort(songs.begin(), songs.end(), songsSortArAl);
+        break;
+//    case AS_Year:
+//        std::sort(songs.begin(), songs.end(), songsSortYrAlAr);
+//        break;
+//    case AS_Modified:
+//        std::sort(songs.begin(), songs.end(), songsSortModified);
+//        break;
+    default:
+        std::stable_sort(songs.begin(), songs.end(), songSort);
+        break;
+    }
+    return songs;
 }
 
 QList<Song> LibraryDb::getTracks(int rowFrom, int count)
