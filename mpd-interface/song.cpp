@@ -427,7 +427,7 @@ static QString ignorePrefix(const QString& str)
 {
     for (const QString& p: std::as_const(prefixesToIgnore)) {
         if (str.startsWith(p + QLatin1Char(' '))) {
-            return str.mid(p.length() + 1) + QLatin1String(", ") + p;
+            return str.mid(p.length() + 1);
         }
     }
     return QString();
