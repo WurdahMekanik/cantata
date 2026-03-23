@@ -1094,7 +1094,6 @@ int Utils::compare(const QString& a, const QString& b)
 	if (!collator) {
 		collator = new QCollator();
 		collator->setNumericMode(true);
-		collator->setIgnorePunctuation(true);
 		collator->setCaseSensitivity(Qt::CaseInsensitive);
 	}
 	return collator->compare(a, b);
